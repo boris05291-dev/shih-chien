@@ -5,3 +5,5 @@
 /node_modules/
 # Serena 工具自動產生的設定與快取
 /.serena/
+# Claude Code 個人權限設定（只在這台電腦用）；CLAUDE.md 和其他 .claude/ 設定要一起上傳
+.claude/settings.local.json
