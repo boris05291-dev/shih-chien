@@ -485,6 +485,7 @@ a:hover {
 }
 .all1 {
     flex: 1;
+    min-width: 0; /* 允許主內容縮窄 → 中等寬度時側欄才不會被擠出畫面 */
     max-width: 900px;
     margin: 0;
     padding: 0;
