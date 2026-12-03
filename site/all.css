@@ -78,6 +78,7 @@
     --dark-btn: #3a4b5c;
     --dark-btn-hover: #4a5e72;
     --box-shadow-main: 0 4px 20px rgba(0, 0, 0, 0.35), 0 1px 3px rgba(0, 0, 0, 0.25);
+    --box-shadow-hover: 0 8px 30px rgba(107, 158, 88, 0.25), 0 2px 6px rgba(0, 0, 0, 0.4); /* 深色底要加濃，滑鼠移上去才看得見 */
 }
 /* 黑字書法圖：深色模式反白成白字，screen 讓反轉後的黑底消失（白底、透明底都適用） */
 :root[data-theme="dark"] .ink-img {
@@ -109,9 +110,7 @@ html {
 .pdd,
 .pp1 {
     border-radius: 12px !important;
-    box-shadow:
-        0 4px 20px rgba(0, 0, 0, 0.04),
-        0 1px 3px rgba(0, 0, 0, 0.02) !important;
+    box-shadow: var(--box-shadow-main) !important; /* 用變數 → 深色模式自動換 */
     transition:
         transform 0.3s ease,
         box-shadow 0.3s ease !important;
@@ -168,9 +167,7 @@ h2::before,
 .p-4:hover,
 .pp1:hover {
     transform: translateY(-3px);
-    box-shadow:
-        0 8px 30px rgba(107, 158, 88, 0.08),
-        0 2px 6px rgba(0, 0, 0, 0.04) !important;
+    box-shadow: var(--box-shadow-hover) !important;
 }
 /* 各區塊左邊框不同色，hover 變深 */
 .li-1 li {
@@ -716,6 +713,7 @@ section[id^="vp-"],
         flex-wrap: nowrap !important;
         justify-content: space-between !important;
         align-items: center !important;
+        gap: 8px; /* 原本 40px：小手機會把漢堡按鈕擠出畫面 */
         padding: 10px 16px !important;
         position: relative;
     }
@@ -1020,6 +1018,8 @@ section[id^="vp-"],
     }
     .f-s1 .s-icons a {
         margin-left: 0;
+        width: 44px; /* 手指好按的最小尺寸 */
+        height: 44px;
     }
 }
 /* 更小的手機（480px 以下）再縮一點 */
@@ -1493,12 +1493,6 @@ th {
 }
 :lang(en) .pp1 {
     padding-right: max(25px, calc(100% - 75ch));
-}
-/* 導覽列多了切換鈕：窄桌機縮小間距，才不會換行 */
-@media (min-width: 901px) and (max-width: 1024px) {
-    .nav-menu a {
-        padding: 8px;
-    }
 }
 /* 英文左右對齊會拉出大空隙，改靠左 */
 :lang(en) :is(.pp1, .p-2 p, .p-3 p, .p-4 p) {
@@ -2000,5 +1994,14 @@ html.search-open {
     }
     .nav-menu .ext-icon {
         margin-left: 1px;
+    }
+}
+/* 更窄的桌機（901–1024px）：再縮間距、藏 ↗，選單才不會擠成兩行 */
+@media (min-width: 901px) and (max-width: 1024px) {
+    .nav-menu a {
+        padding: 8px 4px;
+    }
+    .nav-menu .ext-icon {
+        display: none;
     }
 }

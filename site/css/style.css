@@ -48,7 +48,7 @@
     align-items: center; /* 文字上下置中 */
     margin: 40px 0;
     height: 80px;
-    background: var(--gradient-primary);
+    background: var(--primary-hover); /* 深一階的綠 → 白字才看得清楚 */
     border-radius: var(--border-radius-main);
 }
 .slogan p{
