@@ -17,35 +17,40 @@
 	<link rel="icon" href="p/01.png">
 	<!-- 深色模式要在畫面畫出來前就設好，不然會先閃白（home.js 有 defer，太晚）-->
 	<script>var t; try { t = localStorage.getItem("theme"); } catch (e) {} document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");</script>
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<!-- 標題襯線字｜text= 只下載用到的字（中文全字型太大，會拖慢載入）｜shortcut: 標題出現新字要加進 text=，否則那個字會顯示成備用字體 -->
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&display=swap&text=0123456789%20ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz.%2C%3A%3B'%22-%26()%E3%80%8C%E3%80%8D%EF%BC%8C%E3%80%82%E3%80%81%E5%AF%A6%E8%B8%90%E5%A4%A7%E5%AD%B8%E9%AB%98%E9%9B%84%E6%A0%A1%E5%8D%80%E7%B0%A1%E5%8F%B2%E6%9C%AC%E6%B2%BF%E9%9D%A9%E6%AD%8C%E5%BE%BD%E8%AC%9D%E6%9D%B1%E9%96%94%E5%85%88%E7%94%9F%E5%89%B5%E7%AB%8B%E5%AE%B6%E6%94%BF%E5%B0%88%E7%A7%91%E5%A5%89%E5%87%86%E8%A8%AD%E6%8B%9B%E6%98%AF%E6%9C%80%E5%89%8D%E8%BA%AB%E6%9B%B4%E5%90%8D%E7%82%BA%E7%B6%93%E6%BF%9F%E5%85%BC%E8%BE%A6%E4%BA%94%E5%B9%B4%E5%88%B6%E6%94%B9%E8%A8%88%E7%AE%A1%E7%90%86%E9%99%A2%E5%81%9C%E6%88%90%E9%96%8B%E7%99%BC%E5%AE%8C%E5%A7%8B%E4%BA%BA%E8%91%A3%E4%BA%8B%E9%95%B7%E5%AD%9F%E5%8D%9A%E5%A3%AB%E6%B4%AA%E4%B9%85%E8%B3%A2%E5%89%AF%E6%9D%8E%E6%99%83%E5%9C%8B%E9%9A%9B%E6%9A%A8%E5%85%A9%E5%B2%B8%E5%8B%99%E9%83%AD%E5%A3%BD%E6%97%BA%E4%B8%BB%E4%BB%BB%E6%9E%97%E4%BF%9D%E6%BA%90%E6%8E%A8%E8%96%A6%E8%AA%B2%E7%A8%8B%E5%88%97%E8%A1%A8" />
 	<link rel="stylesheet" href="all.css?v=8">
-	<link rel="stylesheet" href="css/style.css?v=2">
+	<link rel="stylesheet" href="css/style.css?v=3">
 	<script src="home.js" defer></script>
 	<script src="search.js?v=2" defer></script>
 	<script src="components.js?v=3" defer></script>
 </head>
 <body>
-<header>
-<nav class="nav-container">
-    <a class="logo" href="https://www.kh.usc.edu.tw/index.php" aria-label="實踐大學高雄校區">
-        <img src="p/logo2.png" alt="實踐大學高雄校區" width="278" height="72" />
-    </a>
-    <div class="hl-1">
-        <ul class="nav-menu">
-            <li><a href="home.html">主頁</a></li>
-            <li><a href="https://www.kh.usc.edu.tw/p/412-1000-2864.php?Lang=zh-tw">關於實踐</a></li>
-            <li><a href="https://recruit.kh.usc.edu.tw/">招生訊息</a></li>
-            <li><a href="https://www.kh.usc.edu.tw/p/412-1000-1301.php?Lang=zh-tw">學術單位</a></li>
-            <li><a href="https://www.kh.usc.edu.tw/p/412-1000-3649.php?Lang=zh-tw">行政單位</a></li>
-            <li><a href="https://eec.kh.usc.edu.tw/">推廣教育</a></li>
-            <li><a href="https://ap.kh.usc.edu.tw/sso/login.aspx">實踐高雄校務系統</a></li>
-            <li><a class="lang-switch" href="courses-en.html" lang="en" aria-label="Switch to English">EN</a></li>
-        </ul>
-    </div>
-</nav>
-</header>
-<main class="courses">
-		<img src="p/實踐大學.webp" alt="實踐大學" class="courses-hero ink-img" width="3661" height="1181" fetchpriority="high">
-		<h1>推薦課程</h1>
+<!-- 頁首頁尾留空 → components.js 載入 -->
+<header></header>
+<div class="page-all">
+	<!-- 側邊選單：「推薦課程」加 active -->
+	<aside class="side-menu">
+		<ul>
+			<li><a href="home.html">首頁</a></li>
+			<li><a href="home.html#h1">本校沿革</a></li>
+			<li><a href="home.html#h10">學校師長</a></li>
+			<li><a href="home.html#h7">校歌及校徽</a></li>
+			<li><a href="Founder.html">創辦人</a></li>
+			<li><a href="president.html">董事長</a></li>
+			<li><a href="headmaster.html">校長</a></li>
+			<li><a href="Vice.html">副校長</a></li>
+			<li><a href="#" class="active">推薦課程</a></li>
+		</ul>
+	</aside>
+<main class="all1 courses">
+		<!-- 開場：跟人物頁同一個區塊，左標題、右書法 -->
+		<div class="person-hero">
+			<h1>推薦課程</h1>
+			<img src="p/shih-chien-brush.webp" alt="實踐大學" class="courses-hero ink-img" width="1200" height="387" fetchpriority="high">
+		</div>
 		<!-- 特色/開始 -->
 		<section>
 			<!-- 隱藏標題：畫面看不到，但補上 h2 → 標題層級不會從 h1 直接跳到 h3（SEO、螢幕閱讀器） -->
@@ -147,6 +152,7 @@
 		</section>
 		<!-- 推薦課程/結束 -->
 </main>
+</div>
 <!-- 寫在 HTML 裡（不靠 JS），搜尋引擎和關掉 JS 的人都看得到 -->
 <p class="site-note">本站為學生課堂作業，並非實踐大學官方網站。資料來源：<a href="https://www.kh.usc.edu.tw/index.php">實踐大學高雄校區官網</a>｜最後更新：<time datetime="2026-11-09">2026-11-09</time></p>
 <footer class="f-1"></footer>

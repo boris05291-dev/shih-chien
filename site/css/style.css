@@ -1,36 +1,32 @@
 /* ===== courses.html 專屬 =====｜顏色用 all.css 變數 → 深色模式自動換色 */
 
-/* ===== 版面（原本靠 Bootstrap，改成自己寫幾行）===== */
-.courses{
-    max-width: 1140px;
-    margin: 48px auto;
-    padding: 0 15px;
-    line-height: 1.5;
-}
+/* 頁面版面、標題用 all.css 的 .page-all、.all1 → 跟其他內頁一樣 */
 /* :where() 權重為 0 → 下面 .feature-title、.course-desc 等 class 規則才蓋得過 */
-.courses :where(h1, h2, h3, h4){
+.courses :where(h3, h4){
     line-height: 1.2;
-    font-weight: 500;
     margin-bottom: 8px;
 }
-/* clamp(最小, 隨螢幕寬, 最大) → 手機 28px、桌機 40px，中間平滑縮放 */
-.courses h1{ font-size: clamp(28px, 5vw, 40px); text-align: center; }
-.courses h2{ font-size: 32px; }
 .courses :where(p){ margin-bottom: 16px; }
-.courses-hero{
-    display: block;
+/* 開場書法｜multiply → 白底融進背景（深色模式由 all.css 的 .ink-img 反白） */
+.page-all main .courses-hero{
+    width: 300px;
     max-width: 100%;
-    height: auto;
-    margin: 0 auto 24px;
+    border-radius: 0;
+    box-shadow: none; /* 書法不是照片，不要陰影 */
+    mix-blend-mode: multiply;
 }
-/* 三欄排列｜手機（≤ 900px，全站斷點）變一欄 */
+:root[data-theme="dark"] .page-all main .courses-hero{
+    mix-blend-mode: screen;
+}
+/* 有側邊選單的窄桌機：標題和書法並排會擠扁 → 改上下排 */
+@media (max-width: 1199px){
+    .courses .person-hero{ grid-template-columns: minmax(0, 1fr); }
+}
+/* 每欄至少 220px，放不下就自動換行 → 不用另外寫手機版 */
 .course-grid{
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 30px;
-}
-@media (max-width: 900px){
-    .course-grid{ grid-template-columns: 1fr; }
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
 }
 .feature{ text-align: center; }
 
@@ -41,7 +37,7 @@
     margin-bottom: 10px;
 }
 
-/* 標語橫幅：全站綠色漸層 */
+/* 標語橫幅：深綠底白字 */
 .slogan{
     display: flex;
     justify-content: center;
