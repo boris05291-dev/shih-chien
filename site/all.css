@@ -16,6 +16,7 @@
     --border-radius-sub: 10px;
     --box-shadow-main: 0 4px 20px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.02);
     --box-shadow-hover: 0 8px 30px rgba(107, 158, 88, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04);
+    --shadow-icon-hover: 0 5px 15px rgba(107, 158, 88, 0.4); /* 頁尾社群圖示 hover 的綠色光暈 */
     --gradient-primary: linear-gradient(to bottom, #6b9e58, #8bc34a);
     /* ---- 抽出的色碼變數（深色模式重新定義這些）---- */
     color-scheme: light;
@@ -465,24 +466,6 @@ a:hover {
     color: var(--accent-text);
     padding-left: 28px;
 }
-.s-icons {
-    display: flex;
-    gap: 20px;
-    margin-top: 15px;
-}
-
-.s-icons a {
-    font-size: 24px;
-    color: var(--footer-muted);
-    text-decoration: none;
-    transition:
-        color 0.3s ease,
-        transform 0.3s ease;
-}
-.s-icons a:hover {
-    color: var(--footer-accent);
-    transform: translateY(-5px);
-}
 .all1 {
     flex: 1;
     min-width: 0; /* 允許主內容縮窄 → 中等寬度時側欄才不會被擠出畫面 */
@@ -490,9 +473,6 @@ a:hover {
     margin: 0;
     padding: 0;
     animation: fadeIn 0.6s ease-out forwards; /* forwards → 停在最後一格 */
-}
-.s-icons a {
-    margin-left: 0;
 }
 /* 目前選單項目｜inset 陰影當左邊框 → 不佔寬度 */
 .side-menu a.active {
@@ -637,25 +617,32 @@ section[id^="vp-"],
         min-height: 44px;
     }
 }
+/* ===== 頁尾社群圖示（官網、信箱、GitHub）===== */
+/* 註：圖示的綠色和左邊 8px 來自上面的 .f-1 a:link；手機版在 900px 媒體查詢裡把 8px 拿掉 */
 .f-s1 .s-icons {
+    display: flex; /* 圖示橫排 */
+    gap: 20px; /* 圖示之間的距離 */
     margin-top: 25px;
 }
+/* 圓形按鈕外框 */
 .f-s1 .s-icons a {
-    display: inline-flex;
+    display: inline-flex; /* 讓圖示在圓形裡置中 */
     align-items: center;
     justify-content: center;
     width: 40px;
     height: 40px;
-    background-color: rgba(255, 255, 255, 0.05);
-    border-radius: 50%;
-    transition: all 0.3s ease;
+    font-size: 24px;
+    background-color: rgba(255, 255, 255, 0.05); /* 淡淡的半透明白底 */
+    border-radius: 50%; /* 50% → 正圓形 */
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease;
 }
-/* 社群圖示 hover：上跳 + 旋轉 */
+/* 滑鼠移上去：只變色加陰影，不跳動 */
 .f-s1 .s-icons a:hover {
     background-color: var(--primary-color);
     color: var(--footer-heading);
-    transform: translateY(-5px) rotate(8deg);
-    box-shadow: 0 5px 15px rgba(107, 158, 88, 0.4);
+    box-shadow: var(--shadow-icon-hover);
     text-decoration: none;
 }
 /* ===== 手機版漢堡按鈕 =====｜900px 以下才顯示｜三條線 = components.js 塞的 <span> */
@@ -1446,13 +1433,6 @@ th {
 .f-1 {
     border-top: none;
 }
-.f-s1 .s-icons a {
-    transition:
-        background-color 0.15s ease,
-        color 0.15s ease;
-}
-.f-s1 .s-icons a:hover,
-.s-icons a:hover,
 .b-top:hover,
 .theme-toggle:hover {
     transform: none;
