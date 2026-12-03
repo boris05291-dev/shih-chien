@@ -500,6 +500,38 @@ html.scrub .chronicle-bar span {
     transform: scaleX(0);
     transform-origin: left;
 }
+/* 桌機：書法校名移到大年份右邊，填滿右半邊空白 */
+@media (min-width: 901px) {
+    html.scrub .chronicle-stage {
+        grid-template-columns: auto 1fr; /* 左欄＝年份寬度，右欄＝剩下的空間 */
+        grid-template-areas:
+            "head skip"
+            "year brush" /* 年份右邊放書法 */
+            "story story"
+            "bar bar";
+    }
+    /* 黑字（原本的圖）和淡字（::before）疊在同一格、同一個大小 */
+    html.scrub .chronicle-brush,
+    html.scrub .chronicle-stage::before {
+        grid-area: brush;
+        align-self: center;
+        justify-self: center;
+        width: min(100%, 520px);
+        aspect-ratio: 1200 / 387; /* 跟圖片原本的長寬比例一樣 */
+    }
+    /* 淡淡的字（描紅）：用同一張圖，透明度 0.1 */
+    html.scrub .chronicle-stage::before {
+        content: "";
+        background: url(p/shih-chien-brush.webp) center / contain no-repeat;
+        opacity: 0.1;
+        mix-blend-mode: multiply;
+    }
+}
+/* 深色模式：淡字也要反白，跟黑字的處理方式一樣 */
+:root[data-theme="dark"] .chronicle-stage::before {
+    filter: invert(1);
+    mix-blend-mode: screen;
+}
 @media (max-width: 900px) {
     html.scrub .chronicle-stage {
         grid-template-columns: 1fr auto;
