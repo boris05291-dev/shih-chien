@@ -102,18 +102,17 @@ html {
     padding: 0;
     box-sizing: border-box;
 }
-/* ===== 卡片統一外觀 =====｜!important 強制各頁一致 */
+/* ===== 卡片統一外觀 ===== */
 .p-1,
 .p-2,
 .p-3,
 .p-4,
 .pdd,
 .pp1 {
-    border-radius: 12px !important;
-    box-shadow: var(--box-shadow-main) !important; /* 用變數 → 深色模式自動換 */
+    box-shadow: var(--box-shadow-main); /* 用變數 → 深色模式自動換 */
     transition:
         transform 0.3s ease,
-        box-shadow 0.3s ease !important;
+        box-shadow 0.3s ease;
 }
 /* ===== 標題左側綠色直條 =====｜::before 絕對定位｜top 15% + height 70% → 置中 */
 h2,
@@ -146,79 +145,61 @@ h2::before,
 /* 履歷清單每行 = 小卡片（左邊框 4px） */
 .liall li {
     position: relative;
-    padding: 10px 15px !important;
-    margin-bottom: 10px !important;
-    background-color: var(--bg-surface) !important;
-    border-radius: 8px !important;
-    border-left: 4px solid var(--bg-surface) !important;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03) !important;
-    list-style-type: none !important;
-    transition: all 0.25s ease !important;
+    padding: 10px 15px;
+    margin-bottom: 10px;
+    border-left: 4px solid var(--bg-surface);
+    list-style-type: none;
 }
-/* hover：右移 + 變淺綠 */
+/* hover：變淺綠 */
 .liall li:hover {
-    transform: translateX(6px) !important;
-    background-color: var(--primary-light) !important;
-    box-shadow: 0 4px 12px rgba(107, 158, 88, 0.15) !important;
+    background-color: var(--primary-light);
+    box-shadow: 0 4px 12px rgba(107, 158, 88, 0.15);
 }
 .p-1:hover,
 .p-2:hover,
 .p-3:hover,
 .p-4:hover,
 .pp1:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--box-shadow-hover) !important;
+    box-shadow: var(--box-shadow-hover);
 }
 /* 各區塊左邊框不同色，hover 變深 */
 .li-1 li {
-    border-left-color: var(--border-color-1) !important;
+    border-left-color: var(--border-color-1);
 }
 .li-1 li:hover {
-    border-left-color: var(--primary-hover) !important;
+    border-left-color: var(--primary-hover);
 }
 
 .li-2 li {
-    border-left-color: var(--border-color-2) !important;
+    border-left-color: var(--border-color-2);
 }
 .li-2 li:hover {
-    border-left-color: var(--border-color-2-hover) !important;
+    border-left-color: var(--border-color-2-hover);
 }
 
 .li-3 li {
-    border-left-color: var(--border-color-3) !important;
+    border-left-color: var(--border-color-3);
 }
 .li-3 li:hover {
-    border-left-color: var(--border-color-3-hover) !important;
+    border-left-color: var(--border-color-3-hover);
+}
+
+.li-4 li {
+    border-left-color: var(--border-color-4);
 }
 
 .li-5 li {
-    border-left-color: var(--border-color-5) !important;
+    border-left-color: var(--border-color-5);
 }
 .li-5 li:hover {
-    border-left-color: var(--border-color-5-hover) !important;
+    border-left-color: var(--border-color-5-hover);
 }
 .pp1 {
     font-size: 16px;
     line-height: 1.8;
     color: var(--text-muted);
-    margin-bottom: 25px;
     padding: 25px;
     text-align: justify;
-    background: linear-gradient(135deg, var(--bg-light) 0%, var(--bg-gray) 100%) !important;
-    border: 1px solid var(--border-soft) !important;
-    border-left: 6px solid var(--primary-color) !important;
-    border-radius: 10px !important;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04) !important;
-    transition:
-        transform 0.3s ease,
-        box-shadow 0.3s ease !important;
-}
-
-.pp1:hover {
-    transform: translateY(-3px);
-    box-shadow:
-        0 8px 30px rgba(107, 158, 88, 0.08),
-        0 2px 6px rgba(0, 0, 0, 0.04) !important;
 }
 /* .all1 進場淡入動畫 */
 @keyframes fadeIn {
@@ -235,7 +216,6 @@ h2::before,
 body {
     min-width: 100px;
     margin: 0 auto;
-    font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
     color: var(--text-body);
     background-color: var(--bg-page);
 }
@@ -259,11 +239,7 @@ a:hover {
     flex-wrap: wrap;
     gap: 16px 40px;
     width: 100%;
-    padding: 14px 40px;
-    background-color: var(--bg-surface);
-    border-top: 4px solid var(--primary-color);
     border-bottom: 1px solid var(--border-soft);
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
 }
 
 .logo {
@@ -278,7 +254,6 @@ a:hover {
     display: block;
     width: auto;
     max-width: 100%;
-    height: 64px;
     border-radius: 6px;
     background-color: var(--img-backdrop);
     transition:
@@ -297,18 +272,13 @@ a:hover {
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-end;
-    gap: 6px;
 }
 .nav-menu a {
     position: relative;
     display: block;
-    padding: 10px 14px;
     color: var(--text-main);
-    font-size: 16px;
     text-decoration: none;
-    border-radius: 6px;
     white-space: nowrap;
-    transition: all 0.3s ease;
 }
 /* 選單底線動畫：scaleX(0) → scaleX(1)｜transform-origin: center → 從中間長出 */
 .nav-menu a::after {
@@ -362,11 +332,8 @@ a:hover {
 
 .b-top:hover {
     background-color: var(--dark-btn-hover);
-    transform: translateY(-5px);
 }
 .f-1 {
-    background-color: var(--footer-bg-end);
-    padding: 40px 20px;
     margin-top: 50px;
     display: flex;
     justify-content: center;
@@ -417,15 +384,56 @@ a:hover {
     gap: 50px;
     position: relative;
 }
+/* ===== 側邊選單的子選單（副校長頁）===== */
+/* 子選單標題不可點 → 游標維持箭頭 */
+.side-menu .has-sub > a {
+    cursor: default;
+}
+.side-menu .sub-menu li {
+    border-bottom: none;
+}
+.side-menu .sub-menu a {
+    position: relative;
+    padding: 11px 20px 11px 44px;
+    font-size: 14px;
+    color: var(--text-soft);
+    line-height: 1.4;
+}
+/* 子選單小圓點：::before｜top 50% + translateY(-50%) 垂直置中 */
+.side-menu .sub-menu a::before {
+    content: "";
+    position: absolute;
+    left: 24px;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--border-light);
+    transform: translateY(-50%);
+    transition:
+        background-color 0.3s ease,
+        transform 0.3s ease;
+}
+.side-menu .sub-menu a:hover {
+    background-color: var(--primary-light);
+    color: var(--accent-text);
+}
+.side-menu .sub-menu a.active {
+    background-color: var(--primary-light);
+    color: var(--accent-text);
+    font-weight: bold;
+}
+/* 目前項目：圓點變綠、放大 1.3 倍 */
+.side-menu .sub-menu a.active::before {
+    background-color: var(--primary-color);
+    transform: translateY(-50%) scale(1.3);
+}
 /* 側邊選單 sticky → 捲動時黏在離頂端 40px */
 .side-menu {
     width: 250px;
     flex-shrink: 0;
     background-color: var(--bg-surface);
-    border: 1px solid var(--border-light);
-    border-bottom: none;
     position: sticky;
-    top: 40px;
 }
 
 .side-menu ul {
@@ -434,16 +442,11 @@ a:hover {
     margin: 0;
 }
 
-.side-menu li {
-    border-bottom: 1px solid var(--border-light);
-}
 
 .side-menu a {
     display: block;
-    padding: 15px 20px;
     color: var(--text-main);
     text-decoration: none;
-    font-size: 16px;
     transition:
         background-color 0.3s ease,
         color 0.3s ease;
@@ -451,7 +454,6 @@ a:hover {
 .side-menu a:hover {
     background-color: var(--bg-subtle);
     color: var(--accent-text);
-    padding-left: 28px;
 }
 .all1 {
     flex: 1;
@@ -466,8 +468,6 @@ a:hover {
     background-color: var(--primary-light);
     color: var(--accent-text);
     font-weight: bold;
-    box-shadow: inset 4px 0 0 0 var(--primary-color);
-    padding-left: 20px;
 }
 .page-all main img {
     width: 100%;
@@ -485,7 +485,6 @@ a:hover {
 .page-all main h2 {
     margin-top: 20px;
     margin-bottom: 20px;
-    color: var(--text-main);
 }
 /* ===== 內容卡片 .li-1～.li-5 =====｜白底圓角卡片，hover 只換陰影不移動 */
 .li-1,
@@ -499,7 +498,6 @@ a:hover {
     background-color: var(--bg-surface);
     border-radius: var(--border-radius-main);
     box-shadow: var(--box-shadow-main); /* 深色模式會自動換成較深的陰影 */
-    transition: box-shadow 0.3s ease; /* 只有陰影會變，所以只留陰影的動畫 */
 }
 .li-1:hover,
 .li-2:hover,
@@ -512,13 +510,12 @@ a:hover {
 .vp,
 section[id^="vp-"],
 [id^="h"] {
-    scroll-margin-top: 110px !important;
+    scroll-margin-top: 110px;
 }
 /* 頁尾漸層背景（蓋掉上面 .f-1 的單色） */
 .f-1 {
     background: linear-gradient(135deg, var(--footer-bg-start) 0%, var(--footer-bg-end) 100%);
     color: var(--footer-text);
-    border-top: 5px solid var(--primary-color);
     padding: 50px 20px;
 }
 /* 頁尾作品名：用 <p> 不用 <h3> → 不打亂全頁標題層級｜.f-1 前綴 → 蓋過 .f-1 p 的字級與顏色 */
@@ -527,11 +524,9 @@ section[id^="vp-"],
     font-weight: bold;
     line-height: 1.3;
     color: var(--footer-heading);
-    margin-bottom: 10px;
     letter-spacing: 1.5px;
 }
 .developer-tag {
-    font-size: 15px !important;
     color: var(--footer-accent) !important;
     margin-bottom: 8px !important;
     font-family: monospace, "Microsoft JhengHei";
@@ -672,31 +667,26 @@ section[id^="vp-"],
     color: var(--heading-color);
     margin-bottom: 10px;
 }
-.i-2 {
-    margin: 20px 0;
-}
-/* ==================== 手機版（900px 以下）｜!important 用來蓋掉各頁與桌機設定 ==================== */
+/* ==================== 手機版（900px 以下） ==================== */
 @media (max-width: 900px) {
     .page-all {
-        flex-direction: column !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        gap: 15px !important;
-        padding: 0 15px !important;
-        margin: 10px auto !important;
+        flex-direction: column;
+        width: 100%;
+        max-width: 100%;
+        gap: 15px;
+        padding: 0 15px;
+        margin: 10px auto;
         overflow-x: clip; /* 擋橫向捲軸｜用 clip 不用 hidden（hidden 會讓 sticky 失效） */
     }
     .all1 {
-        width: 100% !important;
-        max-width: 100% !important;
-        padding-top: 10px !important;
+        width: 100%;
+        max-width: 100%;
+        padding-top: 10px;
     }
     .all1 img,
     .i-2 img,
     .vp img {
-        width: 100% !important;
         max-width: 100% !important;
-        height: auto !important;
         border-radius: 12px;
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
     }
@@ -704,21 +694,16 @@ section[id^="vp-"],
         text-align: center;
     }
     .i-2 img {
-        max-width: 320px !important;
         margin: 0 auto;
-        display: block;
     }
     .nav-container {
-        flex-direction: row !important;
-        flex-wrap: nowrap !important;
-        justify-content: space-between !important;
-        align-items: center !important;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        align-items: center;
         gap: 8px; /* 原本 40px：小手機會把漢堡按鈕擠出畫面 */
         padding: 10px 16px !important;
         position: relative;
-    }
-    .logo img {
-        height: 44px !important;
     }
     .nav-toggle {
         display: flex;
@@ -753,11 +738,11 @@ section[id^="vp-"],
         margin-top: 0;
     }
     .nav-menu {
-        flex-direction: column !important;
-        flex-wrap: nowrap !important;
-        align-items: stretch !important;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        align-items: stretch;
         gap: 0 !important;
-        padding: 6px 0 !important;
+        padding: 6px 0;
         margin: 0;
         background: none;
         border-radius: 0;
@@ -772,29 +757,22 @@ section[id^="vp-"],
         display: block;
         width: 100%;
         min-height: 48px;
-        padding: 14px 20px;
         text-align: left;
-        border-radius: 0;
-    }
-    .nav-menu a::after {
-        display: none;
     }
     /* 手機版側邊選單：黏在頂端的下拉選單｜backdrop-filter: blur → 毛玻璃 */
     .side-menu {
-        display: block !important;
-        width: 100% !important;
+        display: block;
+        width: 100%;
         /* 按鈕 48px + 上下框線 2px：按鈕由 JS 插入，先留高度，內容才不會被往下推 */
         box-sizing: border-box;
         min-height: 50px;
-        position: sticky !important;
-        top: 0 !important;
-        z-index: 999 !important;
-        padding: 0 !important;
-        overflow: visible !important;
-        white-space: normal !important;
-        background-color: var(--bg-blur) !important;
-        backdrop-filter: blur(8px);
-        border: 1px solid var(--border-light) !important;
+        position: sticky;
+        z-index: 999;
+        padding: 0;
+        overflow: visible;
+        white-space: normal;
+        background-color: var(--bg-blur);
+        border: 1px solid var(--border-light);
         box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
     }
     .side-toggle {
@@ -847,19 +825,17 @@ section[id^="vp-"],
     }
     /* 下拉清單：absolute 在按鈕下方｜收起：visibility hidden + opacity 0 + pointer-events none｜.is-open 打開 + transition */
     .side-menu > ul {
-        display: block !important;
+        display: block;
         position: absolute;
-        top: calc(100% + 1px);
         left: -1px;
         right: -1px;
         max-height: 70vh;
         overflow-y: auto;
-        margin: 0 !important;
-        padding: 4px 0 !important;
-        list-style: none !important;
-        background: var(--bg-surface) !important;
-        border: 1px solid var(--border-light) !important;
-        border-top: 3px solid var(--primary-color) !important;
+        margin: 0;
+        padding: 4px 0;
+        list-style: none;
+        background: var(--bg-surface);
+        border: 1px solid var(--border-light);
         box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
         visibility: hidden;
         opacity: 0;
@@ -878,9 +854,9 @@ section[id^="vp-"],
     }
     .side-menu li,
     .side-menu .has-sub {
-        display: block !important;
-        margin: 0 !important;
-        padding: 0 !important;
+        display: block;
+        margin: 0;
+        padding: 0;
         border: none !important;
         border-bottom: 1px solid var(--divider) !important;
     }
@@ -889,71 +865,61 @@ section[id^="vp-"],
     }
     .side-menu a,
     .side-menu .sub-menu a {
-        display: block !important;
+        display: block;
         min-height: 48px;
-        padding: 14px 20px !important;
-        font-size: 16px !important;
+        padding: 14px 20px;
+        font-size: 16px;
         font-weight: 500;
-        color: var(--text-main) !important;
-        background-color: transparent !important;
-        border-radius: 0 !important;
-        text-decoration: none !important;
-        white-space: normal !important;
-        box-shadow: none !important;
+        color: var(--text-main);
+        background-color: transparent;
+        border-radius: 0;
+        text-decoration: none;
+        white-space: normal;
+        box-shadow: none;
         transition:
             background-color 0.2s ease,
-            color 0.2s ease !important;
+            color 0.2s ease;
     }
     .side-menu .sub-menu {
-        display: block !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        background: var(--bg-sub-menu) !important;
-        border: none !important;
-        border-top: 1px solid var(--divider) !important;
+        display: block;
+        margin: 0;
+        padding: 0;
+        background: var(--bg-sub-menu);
+        border: none;
+        border-top: 1px solid var(--divider);
     }
     .side-menu .sub-menu a {
         min-height: 44px;
-        padding: 12px 20px 12px 36px !important;
-        font-size: 15px !important;
-        color: var(--text-soft) !important;
+        padding: 12px 20px 12px 36px;
+        font-size: 15px;
+        color: var(--text-soft);
     }
     .side-menu .sub-menu a::before {
-        display: none !important;
+        display: none;
     }
     .side-menu a:hover,
     .side-menu .sub-menu a:hover {
-        background-color: var(--primary-light) !important;
-        color: var(--accent-text) !important;
+        background-color: var(--primary-light);
+        color: var(--accent-text);
     }
     .side-menu a.active,
     .side-menu .sub-menu a.active {
-        background-color: var(--primary-light) !important;
-        color: var(--accent-text) !important;
-        font-weight: 700 !important;
-        box-shadow: inset 4px 0 0 0 var(--primary-color) !important;
-    }
-    .vp,
-    section[id^="vp-"],
-    [id^="h"] {
-        scroll-margin-top: 72px !important;
-    }
-    .page-all main h1 {
-        font-size: 1.6rem;
-        line-height: 1.3;
+        background-color: var(--primary-light);
+        color: var(--accent-text);
+        font-weight: 700;
+        box-shadow: inset 4px 0 0 0 var(--primary-color);
     }
     .page-all main h2 {
         font-size: 1.25rem;
-        line-height: 1.45;
     }
     .liall ul,
     .liall ol {
-        margin-left: 0 !important;
+        margin-left: 0;
         padding-top: 8px;
     }
     .liall li {
-        padding: 10px 12px !important;
-        font-size: 15px !important;
+        padding: 10px 12px;
+        font-size: 15px;
         line-height: 1.6;
     }
     .li-1,
@@ -966,40 +932,7 @@ section[id^="vp-"],
     }
     .pp1 {
         padding: 18px 16px !important;
-        text-align: left !important;
-    }
-    .p-1,
-    .p-2,
-    .p-3,
-    .p-4 {
-        padding: 16px;
-    }
-    .p-2 p,
-    .p-3 p,
-    .p-4 p {
         text-align: left;
-    }
-    .vall-1 {
-        padding: 20px 12px;
-        gap: 24px;
-        margin: 24px 0;
-    }
-    .pdd {
-        padding: 24px 14px;
-    }
-    .pdd a {
-        width: 100%;
-        margin: 4px 0;
-        padding: 12px 16px;
-        text-align: center;
-    }
-    .t-1 table {
-        max-width: 100%;
-    }
-    th,
-    td {
-        padding: 10px 14px;
-        font-size: 16px;
     }
     /* env(safe-area-inset-bottom) → 避開 iPhone 底部橫條 */
     .b-top {
@@ -1025,25 +958,10 @@ section[id^="vp-"],
 /* 更小的手機（480px 以下）再縮一點 */
 @media (max-width: 480px) {
     .page-all {
-        padding: 0 12px !important;
-    }
-    .page-all main h1 {
-        font-size: 1.5rem;
+        padding: 0 12px;
     }
     .logo img {
         height: 38px !important;
-    }
-}
-/* 觸控裝置點了會卡在 hover → 取消位移 */
-@media (hover: none) {
-    .liall li:hover,
-    .p-1:hover,
-    .p-2:hover,
-    .p-3:hover,
-    .p-4:hover,
-    .pp1:hover,
-    .b-top:hover {
-        transform: none !important;
     }
 }
 /* 系統開「減少動態效果」→ 關掉動畫和平滑捲動 */
@@ -1068,7 +986,7 @@ section[id^="vp-"],
     margin-bottom: 5px;
 }
 
-/* 頁尾頭像｜cubic-bezier(0.175, 0.885, 0.32, 1.275) → 超過再彈回的 Q 彈感 */
+/* 頁尾頭像｜cubic-bezier(0.175, 0.885, 0.32, 1.275) */
 .footer-avatar {
     width: 65px;
     height: 65px;
@@ -1079,16 +997,9 @@ section[id^="vp-"],
     transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
 }
 .footer-avatar:hover {
-    transform: scale(1.15) rotate(8deg);
     box-shadow: 0 6px 18px rgba(107, 158, 88, 0.5);
 }
 /* ===== 捲動淡入 =====｜JS 加 .reveal：透明 + 下移 24px｜加 .is-visible → transition 浮上來 */
-.reveal {
-    transition:
-        opacity 0.6s ease,
-        transform 0.6s ease,
-        box-shadow 0.3s ease !important;
-}
 .reveal:not(.is-visible) {
     opacity: 0;
     transform: translateY(24px);
@@ -1175,7 +1086,6 @@ section[id^="vp-"],
     height: 48px;
     border: 1px solid var(--border-soft);
     border-radius: 50%;
-    background-color: var(--bg-surface);
     color: var(--heading-color);
     font-size: 20px;
     box-shadow: var(--box-shadow-main);
@@ -1186,7 +1096,6 @@ section[id^="vp-"],
 }
 .theme-toggle:hover {
     background-color: var(--primary-light);
-    transform: rotate(20deg);
 }
 /* 手機版深色按鈕：縮小、靠右，疊在回到頂部上方 */
 @media (max-width: 900px) {
@@ -1324,39 +1233,39 @@ header {
 /* ---- 手機版：側邊選單黏在導覽列下方，錨點要多留它的高度 ---- */
 @media (max-width: 900px) {
     .side-menu {
-        top: var(--nav-h) !important;
+        top: var(--nav-h);
         border-radius: var(--border-radius-sub);
         backdrop-filter: blur(20px) saturate(180%);
         -webkit-backdrop-filter: blur(20px) saturate(180%);
     }
     .side-menu > ul {
         top: calc(100% + 6px);
-        border-top: 1px solid var(--border-light) !important;
+        border-top: 1px solid var(--border-light);
         border-radius: var(--border-radius-sub);
     }
     .vp,
     section[id^="vp-"],
     [id^="h"] {
-        scroll-margin-top: 130px !important;
+        scroll-margin-top: 130px;
     }
 }
 
 /* ---- 卡片：靠留白和陰影分層，拿掉粗色條與漸層 ---- */
 :is(.p-1, .p-2, .p-3, .p-4, .pdd, .pp1) {
-    border-radius: var(--border-radius-main) !important;
+    border-radius: var(--border-radius-main);
 }
 .pp1 {
-    background: var(--bg-surface) !important;
-    border: none !important;
+    background: var(--bg-surface);
+    border: none;
 }
 .liall li {
-    background-color: var(--bg-subtle) !important;
-    border-left-width: 3px !important;
-    border-radius: var(--border-radius-sub) !important;
-    box-shadow: none !important;
+    background-color: var(--bg-subtle);
+    border-left-width: 3px;
+    border-radius: var(--border-radius-sub);
+    box-shadow: none;
     transition:
         background-color 0.2s ease,
-        border-color 0.2s ease !important;
+        border-color 0.2s ease;
 }
 .vall-1 {
     border-radius: var(--border-radius-main);
@@ -1365,15 +1274,6 @@ header {
 .i-2 img {
     border-radius: var(--border-radius-main);
     box-shadow: var(--box-shadow-main);
-}
-/* 閱讀中的大區塊不要跟著滑鼠移動，hover 只留陰影變化 */
-:is(.p-1, .p-2, .p-3, .p-4, .pp1):hover,
-.timeline-card:hover {
-    transform: none;
-}
-.liall li:hover,
-.liall .li-4 li:hover {
-    transform: none !important;
 }
 /* 綠底白字：原本的主色對比只有 3.2:1，換深一階才讀得清楚 */
 .pdd a,
@@ -1390,16 +1290,9 @@ th {
     transform: none;
 }
 
-/* ---- 頁尾與懸浮按鈕：收斂誇張的旋轉和彈跳 ---- */
+/* ---- 頁尾與懸浮按鈕 ---- */
 .f-1 {
     border-top: none;
-}
-.b-top:hover,
-.theme-toggle:hover {
-    transform: none;
-}
-.footer-avatar:hover {
-    transform: none;
 }
 .theme-toggle {
     background-color: var(--bg-blur);
@@ -1427,7 +1320,7 @@ th {
     transition:
         opacity 0.5s var(--ease-out),
         transform 0.5s var(--ease-out),
-        box-shadow 0.2s ease !important;
+        box-shadow 0.2s ease;
 }
 
 /* ---- 燈箱：背景模糊，圖片從略小放大進場（不從 0） ---- */
@@ -1630,8 +1523,7 @@ main:focus {
     }
     /* 蓋掉手機版「圖片撐滿」的 !important，維持原尺寸 */
     .page-all main .person-hero .i-2 img {
-        width: var(--person-photo) !important;
-        max-width: 100% !important;
+        width: var(--person-photo);
     }
 }
 

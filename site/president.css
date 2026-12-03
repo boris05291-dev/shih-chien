@@ -26,14 +26,14 @@
     padding-left: 5px;
 }
 .liall .li-4 li {
-    padding-left: 30px !important;
-    margin-bottom: 15px !important;
-    background-color: transparent !important;
-    border-left: none !important;
-    box-shadow: none !important;
+    padding-left: 30px;
+    margin-bottom: 15px;
+    background-color: transparent;
+    border-left: none;
+    box-shadow: none;
     transition:
         transform 0.25s ease,
-        background-color 0.25s ease !important;
+        background-color 0.25s ease;
 }
 /* 榮譽時間軸：年份獨立一行，星星之間用直線連起來 */
 .liall .li-4 time {
@@ -62,13 +62,6 @@
     font-size: 14px;
 }
 .liall .li-4 li:hover {
-    transform: translateX(6px) !important;
-    background-color: rgba(229, 193, 88, 0.08) !important;
-    box-shadow: none !important;
-}
-/* 觸控裝置取消 hover 位移 */
-@media (hover: none) {
-    .liall .li-4 li:hover {
-        transform: none !important;
-    }
+    background-color: rgba(229, 193, 88, 0.08);
+    box-shadow: none;
 }

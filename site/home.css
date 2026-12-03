@@ -6,7 +6,6 @@
     color: darkkhaki;
 }
 .h-1,
-.h-3,
 .h-4,
 .h-5,
 .h-6,
@@ -26,8 +25,6 @@
     margin-bottom: 25px;
     padding: 20px;
     background-color: var(--bg-light);
-    border-radius: 8px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
 }
 .p-2 p,
 .p-3 p,
@@ -124,7 +121,6 @@
         box-shadow 0.3s ease;
 }
 .timeline-card:hover {
-    transform: translateX(6px);
     box-shadow: var(--box-shadow-hover);
 }
 @media (max-width: 900px) {
@@ -146,12 +142,6 @@
     }
         .timeline li::after {
         top: 10.5px; 
-    }
-}
-/* 觸控裝置不做 hover 位移 */
-@media (hover: none) {
-    .timeline-card:hover {
-        transform: none;
     }
 }
 /* ===== 校名由來表格 =====｜border-collapse 合併邊框｜圓角要配 overflow: hidden */
@@ -182,7 +172,6 @@ td {
 th {
     font-weight: bold;
     color: var(--text-on-primary);
-    background-color: var(--primary-color);
     width: 40%;
 }
 
@@ -203,7 +192,6 @@ td {
     margin: 40px 0;
     padding: 40px 20px;
     background-color: var(--bg-subtle);
-    border-radius: 12px;
 }
 .vall-1 .iframe-1,
 .vall-1 video,
@@ -240,8 +228,6 @@ td {
     cursor: pointer;
 }
 .yt-lite img {
-    width: 100%;
-    height: 100%;
     object-fit: cover;
     display: block;
 }
@@ -293,8 +279,6 @@ td {
     margin-bottom: 25px;
     padding: 40px 20px;
     background-color: var(--bg-light);
-    border-radius: 12px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -302,20 +286,16 @@ td {
     gap: 15px;
 }
 .pdd img {
-    width: 100%;
-    height: auto;
     border-radius: 10px;
     object-fit: contain;
     /* 深色模式：書法圖加淺色底，不然看不到 */
     background-color: var(--img-backdrop);
 }
 .pdd .ii-1 {
-    max-width: 300px;
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
 }
 .pdd .ii-2,
 .pdd .ii-3 {
-    max-width: 450px;
     margin-top: 20px;
 }
 /* 下載按鈕：膠囊形｜:active 縮小 → 按壓感 */
@@ -323,24 +303,19 @@ td {
     display: inline-block;
     padding: 10px 24px;
     margin: 5px;
-    background-color: var(--primary-color);
-    color: var(--text-on-primary) !important;
+    color: var(--text-on-primary);
     text-decoration: none;
     border-radius: 25px;
     font-size: 15px;
     font-weight: bold;
     letter-spacing: 1px;
-    transition: all 0.3s ease;
     box-shadow: 0 3px 6px rgba(107, 158, 88, 0.3);
 }
 .pdd a:hover {
-    background-color: var(--primary-hover);
-    transform: translateY(-2px);
     box-shadow: 0 5px 12px rgba(107, 158, 88, 0.4);
-    text-decoration: none !important;
+    text-decoration: none;
 }
 .pdd a:active {
-    transform: scale(0.95);
     background-color: var(--primary-active);
     box-shadow: 0 2px 4px rgba(107, 158, 88, 0.4);
 }
@@ -395,14 +370,7 @@ html.scrub .chronicle-stage {
     position: sticky;
     top: 65px;
     display: grid;
-    grid-template-columns: 1fr 1fr;
     grid-template-rows: auto auto minmax(0, auto) auto auto;
-    grid-template-areas:
-        "head skip"
-        "year year"
-        "story story"
-        "brush brush"
-        "bar bar";
     align-content: center;
     column-gap: 48px;
     height: calc(100svh - 65px);
@@ -482,7 +450,6 @@ html.scrub .chronicle .timeline-card:hover {
 html.scrub .chronicle-brush {
     grid-area: brush;
     align-self: center;
-    justify-self: center;
     margin-top: 0;
     clip-path: inset(0 100% 0 0); /* 由 home.js 從左往右打開，像寫字 */
 }
@@ -596,12 +563,12 @@ html.scrub .chronicle-bar span {
 }
 /* 照片尺寸不一（直的、橫的都有）→ 統一裁成 3:4｜object-position 靠上 → 不切到頭 */
 /* !important：all.css 的 .page-all main img、手機版 .all1 img 會把圖片撐成 100% 寬 → 這裡要蓋過去 */
-/* .carousel .carousel-slide img 多一層 class：all.css 比這檔晚載入，權重一樣時會被它蓋掉 */
+/* .carousel .carousel-slide img 多一層 class：權重要比 all.css 的 .page-all main img 高才蓋得過 */
 .carousel .carousel-slide img {
     flex: 0 0 auto;
-    width: 180px !important;
+    width: 180px;
     max-width: 40% !important;
-    height: auto !important;
+    height: auto;
     aspect-ratio: 3 / 4;
     object-fit: cover;
     object-position: center top;
@@ -725,7 +692,7 @@ html.scrub .chronicle-bar span {
         text-align: center;
     }
     .carousel .carousel-slide img {
-        width: 140px !important;
+        width: 140px;
         max-width: 100% !important;
         margin: 0 auto;
     }
@@ -739,5 +706,44 @@ html.scrub .chronicle-bar span {
     }
     .carousel-btn:active {
         transform: none;
+    }
+}
+/* ===== 首頁手機版 =====｜放檔尾 → 蓋過上面的桌機設定 */
+@media (max-width: 900px) {
+    .p-1,
+    .p-2,
+    .p-3,
+    .p-4 {
+        padding: 16px;
+    }
+    .p-2 p,
+    .p-3 p,
+    .p-4 p {
+        text-align: left;
+    }
+    .vall-1 {
+        padding: 20px 12px;
+        gap: 24px;
+        margin: 24px 0;
+    }
+    .pdd {
+        padding: 24px 14px;
+    }
+    .pdd a {
+        width: 100%;
+        margin: 4px 0;
+        padding: 12px 16px;
+        text-align: center;
+    }
+    .t-1 table {
+        max-width: 100%;
+    }
+    th,
+    td {
+        padding: 10px 14px;
+        font-size: 16px;
+    }
+    .pdd img {
+        border-radius: 12px;
     }
 }
