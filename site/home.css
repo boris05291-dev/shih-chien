@@ -607,6 +607,15 @@ html.scrub .chronicle-bar span {
     color: var(--link-hover);
     text-decoration: underline;
 }
+/* 手機版：點擊範圍至少 44px 高，手指才點得準 */
+@media (max-width: 900px) {
+    .carousel-text a,
+    .map-card a {
+        display: inline-flex; /* 讓連結可以設定高度 */
+        align-items: center; /* 文字保持垂直置中 */
+        min-height: 44px; /* 最小高度 44px */
+    }
+}
 
 /* ---- 控制列：上一張｜圓點｜下一張｜暫停（JS 產生，沒 JS 就不會出現）---- */
 .carousel-controls {

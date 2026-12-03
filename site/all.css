@@ -627,6 +627,16 @@ section[id^="vp-"],
 .contact-info strong:lang(en) {
     letter-spacing: 0.05em;
 }
+/* 手機版：圖示連結的點擊範圍至少 44×44px */
+@media (max-width: 900px) {
+    .contact-info a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center; /* 圖示放在正中間 */
+        min-width: 44px;
+        min-height: 44px;
+    }
+}
 .f-s1 .s-icons {
     margin-top: 25px;
 }
