@@ -14,17 +14,19 @@
 
 | 頁面 | 專屬 CSS | 內容 |
 | --- | --- | --- |
-| `home.html` | `總作業.css` | 首頁：本校沿革、簡史、校名由來、校歌及校徽 |
+| `home.html` | `home.css` | 首頁：本校沿革、簡史、校名由來、校歌及校徽 |
 | `Founder.html` | 無（只用 `all.css`） | 創辦人 |
 | `president.html` | `president.css` | 董事長 |
 | `headmaster.html` | 無（只用 `all.css`） | 校長 |
 | `Vice.html` | `Vice.css` | 副校長 |
+| `courses.html` | `css/style.css` | 推薦課程 |
 
 每一頁都會載入：
 
 - `all.css`：全站共用樣式與顏色變數（放在 `:root`）。共用的東西改這裡，單頁的改各自的 CSS。
-- `components.js`：用 `fetch` 把 `components/header.html`、`components/footer.html` 塞進 `<header>`、`<footer>`，並處理手機版漢堡選單與側邊選單。
+- `components.js`：用 `fetch` 把 `components/header.html`、`components/footer.html` 塞進 `<header>`、`<footer>`，並處理手機版漢堡選單與側邊選單。英文頁改載入 `header-en.html`、`footer-en.html`。
 - `home.js`：回到頂部按鈕等互動。
+- `search.js`：全站搜尋（按「/」或 Ctrl+K 打開）。
 - Font Awesome 6.4.0 圖示：`all.css` 載入 `fonts/` 的精簡字型，要用新圖示得重新產生字型。
 
 注意：因為頁首頁尾是用 `fetch` 載入，直接雙擊打開 HTML（`file://`）會看不到頁首頁尾，要用 Phoenix Code 的即時預覽或其他本機伺服器開。
