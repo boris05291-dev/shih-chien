@@ -528,11 +528,11 @@
                 <!-- ===================== 畫面 4：搜尋 ===================== -->
                 <section class="view" id="search" data-title="搜尋" data-tab="search" aria-labelledby="search-h">
                     <h1 id="search-h" class="app-view-title">搜尋</h1>
-                    <!-- role="search" → 告訴螢幕閱讀器這是搜尋區 -->
-                    <form class="app-search" role="search" onsubmit="return false">
+                    <!-- role="search" → 告訴螢幕閱讀器這是搜尋區｜用 div 不用 form：邊打字邊搜尋，不需要送出按鈕 -->
+                    <div class="app-search" role="search">
                         <label class="visually-hidden" for="app-q">搜尋關鍵字</label>
                         <input id="app-q" type="search" placeholder="輸入人名、年份或關鍵字，例如：高雄" autocomplete="off" />
-                    </form>
+                    </div>
                     <!-- aria-live → 結果數量改變時，螢幕閱讀器會念出來 -->
                     <p class="app-search-hint" id="app-search-hint" aria-live="polite">可以搜尋這個 App 裡的所有內容。</p>
                     <ul class="app-results" id="app-results"></ul>
