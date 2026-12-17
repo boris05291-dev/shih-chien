@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="zh-Hant">
+    <head>
+        <meta charset="UTF-8" />
+        <!-- viewport-fit=cover → iPhone 瀏海、底部橫條也能用到，再用 safe-area 留空 -->
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+        <meta name="description" content="實踐大學高雄校區 App 版：用手機 App 的方式瀏覽簡史、本校沿革、校歌校徽、學校師長與推薦課程。本站為栢睿的網頁程式設計作品。" />
+        <!-- theme-color → 手機瀏覽器上方網址列的顏色 -->
+        <meta name="theme-color" content="#6b9e58" />
+        <title>App 版｜實踐大學高雄校區</title>
+        <link rel="canonical" href="https://boris05291-dev.github.io/shih-chien/site/app.html" />
+        <link rel="icon" href="p/01.png" />
+        <link rel="apple-touch-icon" href="p/01.png" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <!-- 標題襯線字｜text= 只下載標題用到的字｜標題加新字要把字補進 text= -->
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&amp;display=swap&amp;text=%20%22%26%27%28%29%2C-.0123456789%3A%3BABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz%E3%80%81%E3%80%82%E3%80%8C%E3%80%8D%E3%83%BB%E4%B8%BB%E4%B9%85%E4%BA%8B%E4%BA%BA%E4%BB%BB%E4%BD%9C%E4%BF%9D%E4%BF%AE%E5%85%88%E5%85%A9%E5%85%BC%E5%89%AF%E5%89%B5%E5%8A%9B%E5%8B%99%E5%8D%80%E5%8D%9A%E5%8F%B2%E5%96%84%E5%9C%8B%E5%9F%9F%E5%A3%AB%E5%A3%BD%E5%A4%96%E5%A4%9A%E5%A4%A7%E5%AD%9F%E5%AD%B8%E5%AF%A6%E5%B0%88%E5%B0%8B%E5%B2%B8%E5%B8%AB%E5%B9%B3%E5%BC%8F%E5%BE%BD%E6%8E%A8%E6%90%9C%E6%96%B0%E6%97%BA%E6%99%83%E6%9A%A8%E6%9B%B4%E6%9C%AC%E6%9D%8E%E6%9D%B1%E6%9E%97%E6%A0%A1%E6%A6%82%E6%A6%AE%E6%AD%8C%E6%AD%B7%E6%B2%BB%E6%B2%BF%E6%B4%AA%E6%B4%BB%E6%BA%90%E6%BA%9D%E7%8F%BE%E7%94%9F%E7%A7%91%E7%A8%8B%E7%B0%A1%E7%B6%93%E7%B6%B2%E8%81%B7%E8%87%B3%E8%88%87%E8%91%97%E8%91%A3%E8%96%A6%E8%A1%8C%E8%A8%88%E8%A8%AD%E8%AA%9E%E8%AA%B2%E8%AB%96%E8%AC%9D%E8%AD%BD%E8%B3%A2%E8%B8%90%E8%BE%A6%E9%80%9A%E9%83%AD%E9%95%B7%E9%96%94%E9%9A%9B%E9%9B%84%E9%9D%A9%E9%A0%81%E9%A0%98%E9%AB%98%E9%BD%8A%EF%BC%8C%EF%BD%9C" />
+        <!-- 深色模式要在畫面畫出來前就設好，不然會先閃白（跟其他頁同一段） -->
+        <script>var t; try { t = localStorage.getItem("theme"); } catch (e) {} document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");</script>
+        <!-- all.css：全站顏色變數（含深色模式）｜app.css：App 版專屬版面 -->
+        <link rel="stylesheet" href="all.css?v=8" />
+        <link rel="stylesheet" href="app.css?v=1" />
+        <!-- 有 JS 才加 .js → 沒有 JS 時所有畫面直接排成一長頁，內容一樣看得到 -->
+        <script>document.documentElement.classList.add("js");</script>
+        <script src="app.js?v=1" defer></script>
+    </head>
+    <body class="app">
+        <a class="skip-link" href="#app-main">跳至主內容</a>
+
+        <!-- ===== App 外框：上方標題列 + 中間內容 + 下方分頁列 ===== -->
+        <div class="app-shell">
+            <!-- 上方標題列：左邊返回鍵（進人物詳細頁才出現）、中間標題 -->
+            <header class="app-top">
+                <a class="app-back" href="#people" hidden aria-label="返回學校師長列表">
+                    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+                </a>
+                <img class="app-top-logo" src="p/01.png" alt="" width="28" height="28" />
+                <p class="app-top-title" id="app-title">實踐大學高雄校區</p>
+            </header>
+
+            <!-- tabindex="-1" → 換畫面時程式把焦點移到這裡，螢幕閱讀器才知道內容換了 -->
+            <main class="app-main" id="app-main" tabindex="-1">
+                <!-- ===================== 畫面 1：首頁 ===================== -->
+                <!-- 每個 .view 是一個畫面｜id 對應網址 #home，app.js 依網址決定顯示哪個 -->
+                <section class="view" id="home" data-title="實踐大學高雄校區" data-tab="home" aria-labelledby="home-h">
+                    <!-- 開場：書法校名 + 創校年份 -->
+                    <div class="app-hero">
+                        <h1 id="home-h" class="visually-hidden">實踐大學高雄校區</h1>
+                        <img class="app-hero-brush ink-img" src="p/shih-chien-brush.webp" alt="書法校名：實踐大學" width="1200" height="387" fetchpriority="high" />
+                        <p class="app-hero-sub">高雄校區・創校於民國47年（1958）</p>
+                        <p class="app-hero-motto">力行實踐，修齊治平</p>
+                    </div>
+
+                    <!-- 簡史：直的時間軸（真的有先後順序，所以用 <ol>） -->
+                    <h2 id="home-history">簡史</h2>
+                    <ol class="app-timeline">
+                        <li>
+                            <time datetime="1958-03">民國47年3月<small>1958</small></time>
+                            <p>謝東閔先生創立「<span class="h-t">實踐家政專科學校</span>」，奉准設立招生，是本校最前身。</p>
+                        </li>
+                        <li>
+                            <time datetime="1979-06">民國68年6月<small>1979</small></time>
+                            <p>更名為「實踐家政經濟專科學校」。</p>
+                        </li>
+                        <li>
+                            <time datetime="1986-05">民國75年5月<small>1986</small></time>
+                            <p>兼辦五年制專科。</p>
+                        </li>
+                        <li>
+                            <time datetime="1991-08">民國80年8月<small>1991</small></time>
+                            <p>改制為「實踐設計管理學院」，專科停招。</p>
+                        </li>
+                        <li class="is-kh">
+                            <time datetime="1995-08">民國84年8月<small>1995</small></time>
+                            <p>高雄校區成立。</p>
+                        </li>
+                        <li class="is-kh">
+                            <time datetime="1995-09">民國84年9月<small>1995</small></time>
+                            <p>高雄校區開發完成，開始招生。</p>
+                        </li>
+                        <li>
+                            <time datetime="1997-08">民國86年8月<small>1997</small></time>
+                            <p>奉准改名為「<span class="h-t">實踐大學</span>」。</p>
+                        </li>
+                    </ol>
+
+                    <!-- 本校沿革：用 <details> 收合 → 手機畫面不會一次塞滿長文，點標題才展開 -->
+                    <h2 id="home-story">本校沿革</h2>
+                    <img class="app-photo" src="p/03.jpg" alt="實踐大學高雄校區校園" width="400" height="246" loading="lazy" decoding="async" />
+                    <details class="app-fold" open>
+                        <summary>校名由來</summary>
+                        <p>本校創辦人謝東閔先生，深刻體認我國「修齊治平」的傳統哲學觀，並鑑於家為國之本，欲國家富強、民生樂利，必先健全家庭，於是在民國四十六年毅然決定創辦家政學校。翌年三月廿六日，中華民國第一所家政學校—<span class="h-t">私立實踐家政專科學校</span>於焉創立。</p>
+                        <p>創辦人同時揭櫫「力行實踐，修齊治平」之辦學理念，故學校以「實踐」命名。乃在闡揚王陽明先生所提倡之<span class="h-t">知行合一、即知即行</span>之生活哲學。本校辦學應教導學子注重手腦並用，時時刻刻都能將思想化為實踐，由實踐而產生智慧才能。</p>
+                        <p>創辦人在創校之初亦提出以「<span class="h-t">一個觀念：勤勞是快樂的；三個習慣：禮貌、整潔、物歸原處</span>」作為學生生活教育之基本方針，此種凡事由小而大的務實與實踐的精神，乃是本校創立之最基本辦學理念。</p>
+                    </details>
+                    <details class="app-fold">
+                        <summary>創校歷史</summary>
+                        <p>由本校科系之設置，亦可看出前述穩健務實的辦學理念。創校之初僅設家政科，其後再增設服裝設計、食品營養、會計、事務管理、社會工作、音樂、美術工藝、兒童保育等科系。其後再配合社會脈動、工商經濟與資訊科技之發展，而陸續增設銀行保險、國際貿易、企業管理、室內空間設計、工業產品設計、資訊管理、媒體傳達設計、觀光管理、建築設計等科系。</p>
+                        <p>經歷逾50年的發展，本校目前已成為設有台北、高雄兩校區，分設民生、設計、管理、商學與資訊、文化與創意五學院之綜合大學。</p>
+                    </details>
+                    <details class="app-fold">
+                        <summary>辦學理念及目標</summary>
+                        <p>整體而言，由本校創辦人創校動機、學生專業與生活教育之方針、院所系之設置等各方面來看，本校辦學理念都是秉持講求根本、崇尚務實之精神，教學與研究亦均以「<span class="h-t">實用</span>」為導向。</p>
+                        <p>創辦人在創校時提出倫理化、科學化、生產化、藝術化等四化之辦學目標：</p>
+                        <ol class="app-four">
+                            <li><strong>家庭倫理化</strong>奠定家庭基礎</li>
+                            <li><strong>家庭科學化</strong>改善家庭生活</li>
+                            <li><strong>家庭生產化</strong>發展家庭經濟</li>
+                            <li><strong>家庭藝術化</strong>增進家庭樂趣</li>
+                        </ol>
+                        <p>教育之總體目標定為：「<span class="h-t">研究並推廣生活科學知能，增進生活福祉與生命意義</span>」。學校以<span class="h-t">創新、實踐、至善</span>的辦學理念，期能達到華人世界最佳生活科學大學的發展願景。</p>
+                    </details>
+
+                    <!-- 校歌 -->
+                    <h2 id="home-song">校歌</h2>
+                    <div class="app-card">
+                        <p class="app-song-credit">詞：謝東閔　曲：呂泉生</p>
+                        <!-- 直接連到 YouTube → 不嵌入影片，App 頁打開比較快 -->
+                        <a class="app-btn" href="https://www.youtube.com/watch?v=0XMQiq8tRkI" target="_blank" rel="noopener">在 YouTube 播放校歌</a>
+                        <img class="app-lyrics" src="p/348588577.jpg" alt="實踐大學校歌歌詞" width="418" height="571" loading="lazy" decoding="async" />
+                    </div>
+
+                    <!-- 校徽 -->
+                    <h2 id="home-logo">校徽</h2>
+                    <div class="app-card app-emblem">
+                        <img class="pdd-logo" src="p/903635956.png" alt="實踐大學校徽" width="800" height="750" loading="lazy" decoding="async" />
+                        <a class="app-btn is-ghost" href="p/903635956.png" download>下載校徽 PNG</a>
+                    </div>
+                </section>
+
+                <!-- ===================== 畫面 2：學校師長列表 ===================== -->
+                <section class="view" id="people" data-title="學校師長" data-tab="people" aria-labelledby="people-h">
+                    <h1 id="people-h" class="app-view-title">學校師長</h1>
+                    <!-- 每一列點進去 = 該人物的詳細畫面（#founder 等） -->
+                    <ul class="app-list">
+                        <li>
+                            <a href="#founder">
+                                <img src="p/f.gif" alt="創辦人謝東閔先生" width="191" height="266" loading="lazy" decoding="async" />
+                                <span><small>創辦人</small>謝東閔先生</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#president">
+                                <img src="p/p.jpg" alt="董事長謝孟雄博士" width="200" height="292" loading="lazy" decoding="async" />
+                                <span><small>董事長</small>謝孟雄博士</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#headmaster">
+                                <img src="p/%E6%A0%A1%E9%95%B7.jpeg" alt="校長洪久賢博士" width="895" height="1342" loading="lazy" decoding="async" />
+                                <span><small>校長</small>洪久賢博士</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#vp-1">
+                                <img src="p/vp1.jpg" alt="副校長李孟晃博士" width="400" height="300" loading="lazy" decoding="async" />
+                                <span><small>副校長</small>李孟晃博士</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#vp-2">
+                                <img src="p/vp2.jpg" alt="國際暨兩岸事務副校長郭壽旺博士" width="400" height="300" loading="lazy" decoding="async" />
+                                <span><small>國際暨兩岸事務副校長</small>郭壽旺博士</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#vp-3">
+                                <img src="p/vp3.jpg" alt="副校長兼校區主任林保源博士" width="400" height="300" loading="lazy" decoding="async" />
+                                <span><small>副校長兼校區主任</small>林保源博士</span>
+                            </a>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- ===================== 人物詳細畫面（從師長列表點進來） ===================== -->
+                <!-- data-tab="people" → 底部分頁列仍亮「師長」｜data-back → 上方出現返回鍵 -->
+                <section class="view person" id="founder" data-title="創辦人" data-tab="people" data-back aria-labelledby="founder-h">
+                    <div class="person-top">
+                        <img src="p/f.gif" alt="創辦人謝東閔先生" width="191" height="266" loading="lazy" decoding="async" />
+                        <div>
+                            <p class="person-role">創辦人</p>
+                            <h1 id="founder-h">謝東閔先生</h1>
+                            <p class="person-quote">力行實踐，修齊治平</p>
+                        </div>
+                    </div>
+                    <p class="app-card">本校創辦人謝東閔先生，深刻體認我國「修齊治平」的傳統哲學觀，並鑑於家為國之本，欲國家富強、民生樂利，必先健全家庭，於是在民國四十六年毅然決定創辦家政學校，翌年三月廿六日，中華民國第一所家政學校-私立實踐家政專科學校於焉創立。創辦人稱本校取名實踐，乃在闡揚王陽明先生所提倡之知行合一、即知即行之生活哲學。</p>
+                    <div class="liall">
+                        <section class="li-3">
+                            <h2>經歷</h2>
+                            <ul>
+                                <li>實踐家政專科學校校長</li>
+                                <li>台灣省政府主席</li>
+                                <li>中華民國副總統</li>
+                                <li>中國國民黨中央委員會常務委員</li>
+                                <li>總統府資政</li>
+                            </ul>
+                        </section>
+                    </div>
+                </section>
+
+                <section class="view person" id="president" data-title="董事長" data-tab="people" data-back aria-labelledby="president-h">
+                    <div class="person-top">
+                        <img src="p/p.jpg" alt="董事長謝孟雄博士" width="200" height="292" loading="lazy" decoding="async" />
+                        <div>
+                            <p class="person-role">董事長</p>
+                            <h1 id="president-h">謝孟雄博士</h1>
+                            <p class="person-quote">美國賓夕法尼亞大學醫學博士</p>
+                        </div>
+                    </div>
+                    <div class="liall">
+                        <section class="li-1">
+                            <h2>現職</h2>
+                            <ul>
+                                <li>實踐大學董事長</li>
+                                <li>實踐大學講座教授</li>
+                                <li>東吳大學講座教授</li>
+                                <li>臺北醫學大學名譽教授</li>
+                                <li>北京大學客座教授</li>
+                                <li>青島大學客座教授</li>
+                                <li>廣州中山大學客座教授</li>
+                                <li>西安交通大學客座教授</li>
+                                <li>江西財經大學客座教授</li>
+                                <li>華中師範大學客座教授</li>
+                                <li>北京外國語大學客座教授</li>
+                                <li>促進中國現代化學術研究基金會董事</li>
+                                <li>中華民國社區發展協會理事長</li>
+                            </ul>
+                        </section>
+                        <section class="li-2">
+                            <h2>學歷</h2>
+                            <ul>
+                                <li>美國賓夕法尼亞大學醫學博士</li>
+                            </ul>
+                        </section>
+                        <section class="li-3">
+                            <h2>經歷</h2>
+                            <ul>
+                                <li>監察院監察委員（第二屆）</li>
+                                <li>考試院典試委員</li>
+                                <li>臺北醫學大學校長</li>
+                                <li>實踐大學校長</li>
+                                <li>韓國慶熙大學校榮譽教授</li>
+                                <li>臺灣營養學會理事長（創始人）</li>
+                                <li>董氏基金會董事長</li>
+                                <li>中華家政學會理事長</li>
+                                <li>臺北市立美術館攝影評審委員</li>
+                                <li>大學校院攝影比賽評審委員</li>
+                                <li>中央機關公務人員書畫攝影展覽攝影類評審委員</li>
+                                <li>中華藝術攝影家學會榮譽會員</li>
+                            </ul>
+                        </section>
+                        <section class="li-4">
+                            <h2>榮譽</h2>
+                            <ul>
+                                <li><time datetime="1987">民國七十六年</time>獲教育部頒發師鐸獎</li>
+                                <li><time datetime="1995">民國八十四年</time>獲教育部頒發師鐸獎</li>
+                                <li><time datetime="2003">民國九十二年</time>獲教育部頒發績優僑輔人員獎</li>
+                                <li><time datetime="2015">民國一○四年</time>獲鄭貞銘教授與中國學者丁士軒一同編著《百年大師》收錄為兩岸「百位文化藝術大師」</li>
+                            </ul>
+                        </section>
+                        <!-- 著作很多 → 收合起來，要看再點開 -->
+                        <section class="li-5">
+                            <h2>著作</h2>
+                            <details class="app-fold is-plain">
+                                <summary>展開 26 本著作</summary>
+                                <ol>
+                                    <li>子宮異常出血之研究</li>
+                                    <li>中年婦女的疾病與防治</li>
+                                    <li>人口計畫之整體研究：就人類生態學觀點</li>
+                                    <li>婚姻與健康</li>
+                                    <li>懷孕與育嬰</li>
+                                    <li>尿失禁之治療</li>
+                                    <li>醫療與社會工作</li>
+                                    <li>婦女衛生保健</li>
+                                    <li>實踐的陽光（論文集）</li>
+                                    <li>謝孟雄攝影集：舞</li>
+                                    <li>謝孟雄攝影集：天鵝湖</li>
+                                    <li>謝孟雄攝影集：探戈</li>
+                                    <li>跳躍的音符</li>
+                                    <li>鏡頭．印象：謝孟雄奧塞藝術</li>
+                                    <li>陽光的人生</li>
+                                    <li>2006中歐管樂節</li>
+                                    <li>謝東閔百歲誕辰紀念集</li>
+                                    <li>魅影：謝孟雄探戈攝影特輯</li>
+                                    <li>探戈</li>
+                                    <li>探戈與藍調的節奏</li>
+                                    <li>探索捷克波希米亞</li>
+                                    <li>夢幻西班牙</li>
+                                    <li>光與影：謝孟雄回顧展</li>
+                                    <li>光與影：謝孟雄回顧展 采錄</li>
+                                    <li>日本當代建築之旅</li>
+                                    <li>奧匈帝國風華</li>
+                                </ol>
+                            </details>
+                        </section>
+                    </div>
+                </section>
+
+                <section class="view person" id="headmaster" data-title="校長" data-tab="people" data-back aria-labelledby="headmaster-h">
+                    <div class="person-top">
+                        <img src="p/%E6%A0%A1%E9%95%B7.jpeg" alt="校長洪久賢博士" width="895" height="1342" loading="lazy" decoding="async" />
+                        <div>
+                            <p class="person-role">校長</p>
+                            <h1 id="headmaster-h">洪久賢博士</h1>
+                            <p class="person-quote">美國愛荷華州立大學博士</p>
+                        </div>
+                    </div>
+                    <div class="liall">
+                        <section class="li-1">
+                            <h2>現職</h2>
+                            <ul>
+                                <li>實踐大學校長</li>
+                                <li>實踐大學餐飲管理學系教授</li>
+                                <li>景文科技大學榮譽講座教授</li>
+                            </ul>
+                        </section>
+                        <section class="li-2">
+                            <h2>學歷</h2>
+                            <ul>
+                                <li>美國愛荷華州立大學博士</li>
+                                <li>美國俄亥俄州立大學碩士</li>
+                                <li>國立臺灣師範大學學士</li>
+                            </ul>
+                        </section>
+                        <section class="li-3">
+                            <h2>經歷</h2>
+                            <ul>
+                                <li>實踐大學副校長</li>
+                                <li>實踐大學民生學院院長</li>
+                                <li>景文科技大學校長</li>
+                                <li>宏國德霖科大(德霖技術學院)校長</li>
+                                <li>美國普渡大學訪問學者</li>
+                                <li>國立台灣師範大學教授兼研發長、學務長</li>
+                                <li>弘光科技大學餐旅管理系特聘教授兼管理學院院長</li>
+                                <li>景文科技大學餐飲管理系教授兼觀光餐旅學院院長、觀光餐旅所所長</li>
+                                <li>國立台灣師範大學餐旅教育研究所籌備主任</li>
+                                <li>國立台灣師範大學人類發展與家庭系教授兼系主任、家庭教育中心創辦人暨主任</li>
+                                <li>APacCHRIE 亞太餐旅教育學會理事長</li>
+                                <li>APacCHRIE Taiwan Chapter中華亞太區餐旅觀光教育理事會台灣分會首任理事長</li>
+                                <li>Phi Kappa Phi榮譽協會會員</li>
+                            </ul>
+                        </section>
+                        <section class="li-5">
+                            <h2>專長領域</h2>
+                            <ul>
+                                <li>餐旅管理、餐旅教育研究</li>
+                                <li>觀光餐旅永續創新、數位學習</li>
+                                <li>廚藝創造力、餐旅美學</li>
+                                <li>課程與教學、評鑑</li>
+                                <li>家政/生活應用</li>
+                            </ul>
+                        </section>
+                    </div>
+                </section>
+
+                <section class="view person" id="vp-1" data-title="副校長" data-tab="people" data-back aria-labelledby="vp-1-h">
+                    <div class="person-top">
+                        <img src="p/vp1.jpg" alt="副校長李孟晃博士" width="400" height="300" loading="lazy" decoding="async" />
+                        <div>
+                            <p class="person-role">副校長</p>
+                            <h1 id="vp-1-h">李孟晃博士</h1>
+                            <p class="person-quote">國立臺灣大學資訊工程博士</p>
+                        </div>
+                    </div>
+                    <div class="liall">
+                        <section class="li-1">
+                            <h2>現職</h2>
+                            <ul>
+                                <li>實踐大學副校長</li>
+                                <li>實踐大學教務長</li>
+                                <li>實踐大學共同課程委員會主任委員</li>
+                                <li>實踐大學資訊科技與管理學系教授</li>
+                            </ul>
+                        </section>
+                        <section class="li-2">
+                            <h2>學歷</h2>
+                            <ul>
+                                <li>國立臺灣大學資訊工程博士</li>
+                                <li>國立成功大學電機工程碩士</li>
+                                <li>國立成功大學電機工程學士</li>
+                            </ul>
+                        </section>
+                        <section class="li-3">
+                            <h2>經歷</h2>
+                            <ul>
+                                <li>實踐大學管理學院院長</li>
+                                <li>實踐大學博雅學部主任</li>
+                                <li>實踐大學圖資長</li>
+                                <li>實踐大學資訊科技與管理學系主任</li>
+                                <li>實踐大學學務長</li>
+                                <li>實踐大學電算中心主任</li>
+                                <li>中央研究院資訊科學研究所訪問學人</li>
+                                <li>斐陶斐榮譽學會會員</li>
+                            </ul>
+                        </section>
+                    </div>
+                </section>
+
+                <section class="view person" id="vp-2" data-title="國際暨兩岸事務副校長" data-tab="people" data-back aria-labelledby="vp-2-h">
+                    <div class="person-top">
+                        <img src="p/vp2.jpg" alt="國際暨兩岸事務副校長郭壽旺博士" width="400" height="300" loading="lazy" decoding="async" />
+                        <div>
+                            <p class="person-role">國際暨兩岸事務副校長</p>
+                            <h1 id="vp-2-h">郭壽旺博士</h1>
+                            <p class="person-quote">淡江大學美國研究所博士</p>
+                        </div>
+                    </div>
+                    <div class="liall">
+                        <section class="li-1">
+                            <h2>現職</h2>
+                            <ul>
+                                <li>實踐大學國際暨兩岸事務副校長</li>
+                                <li>實踐大學國際事務處國際長</li>
+                                <li>實踐大學國際企業英語學位學程專任教授</li>
+                            </ul>
+                        </section>
+                        <section class="li-2">
+                            <h2>學歷</h2>
+                            <ul>
+                                <li>淡江大學美國研究所博士</li>
+                                <li>美國賓州印第安納大學國際關係碩士</li>
+                                <li>美國賓州匹茲堡（Point Park University）新聞與傳播學系學士</li>
+                            </ul>
+                        </section>
+                        <section class="li-3">
+                            <h2>經歷</h2>
+                            <ul>
+                                <li>國立臺北教育大學全球事務中心執行長</li>
+                                <li>國立臺北教育大學學習與教學國際碩士學程主任</li>
+                                <li>國立臺北教育大學東南亞區域管理學程副教授</li>
+                                <li>實踐大學國際事務處國際長</li>
+                                <li>實踐大學國際學院籌備處主任</li>
+                                <li>實踐大學國際企業英語學位學程主任</li>
+                                <li>喬治華盛頓大學臺灣研究中心顧問</li>
+                                <li>美國德州奧斯汀大學訪問學者</li>
+                                <li>財團法人季風文教基金會執行長</li>
+                                <li>美國史汀生研究中心（智庫）訪問學者</li>
+                                <li>實踐大學應用外語學系主任</li>
+                                <li>實踐大學語言中心主任</li>
+                                <li>輔仁大學歷史學系兼任助理教授</li>
+                                <li>美國喬治華盛頓大學席格中心訪問學者</li>
+                            </ul>
+                        </section>
+                    </div>
+                </section>
+
+                <section class="view person" id="vp-3" data-title="副校長兼校區主任" data-tab="people" data-back aria-labelledby="vp-3-h">
+                    <div class="person-top">
+                        <img src="p/vp3.jpg" alt="副校長兼校區主任林保源博士" width="400" height="300" loading="lazy" decoding="async" />
+                        <div>
+                            <p class="person-role">副校長兼校區主任</p>
+                            <h1 id="vp-3-h">林保源博士</h1>
+                            <p class="person-quote">負責高雄校區校務</p>
+                        </div>
+                    </div>
+                    <div class="liall">
+                        <section class="li-1">
+                            <h2>現職</h2>
+                            <ul>
+                                <li>實踐大學副校長</li>
+                                <li>實踐大學高雄校區校區主任</li>
+                                <li>實踐大學休閒產業管理學系教授</li>
+                            </ul>
+                        </section>
+                        <section class="li-2">
+                            <h2>學歷</h2>
+                            <ul>
+                                <li>國立屏東大學教育行政研究所教育財經與組織管理博士</li>
+                                <li>國立臺灣師範大學運動管理碩士</li>
+                                <li>輔仁大學體育學士</li>
+                            </ul>
+                        </section>
+                        <section class="li-3">
+                            <h2>經歷</h2>
+                            <ul>
+                                <li>實踐大學高雄校區副教務長</li>
+                                <li>實踐大學高雄校區休閒系主任</li>
+                                <li>實踐大學高雄校區共同課程委員會副主任委員</li>
+                                <li>實踐大學高雄校區通識教育二中心主任</li>
+                                <li>實踐大學高雄校區休產系副教授兼體育室主任</li>
+                                <li>實踐大學高雄校區男子、女子籃球隊教練</li>
+                                <li>實踐大學高雄校區籃球裁判研習社指導老師</li>
+                            </ul>
+                        </section>
+                    </div>
+                </section>
+
+                <!-- ===================== 畫面 3：推薦課程 ===================== -->
+                <section class="view" id="courses" data-title="推薦課程" data-tab="courses" aria-labelledby="courses-h">
+                    <h1 id="courses-h" class="app-view-title">推薦課程</h1>
+                    <p class="app-slogan">創新・實踐・至善</p>
+                    <!-- 每張課程卡片：名稱、說明、學習重點、適合對象、連結 -->
+                    <article class="app-card course">
+                        <h2>網頁程式設計</h2>
+                        <p>從 HTML、CSS 到 JavaScript，一步一步做出自己的網站，這個網站就是課堂作品。</p>
+                        <dl>
+                            <dt>學習重點</dt>
+                            <dd>前端網頁、響應式設計</dd>
+                            <dt>適合對象</dt>
+                            <dd>想做出自己作品的同學</dd>
+                        </dl>
+                        <a class="app-btn" href="https://itc.kh.usc.edu.tw/" target="_blank" rel="noopener">了解網頁程式設計</a>
+                    </article>
+                    <article class="app-card course">
+                        <h2>生活科學概論</h2>
+                        <p>認識本校「家庭倫理化、科學化、生產化、藝術化」的四化辦學目標，了解生活科學的意義。</p>
+                        <dl>
+                            <dt>學習重點</dt>
+                            <dd>家政教育、生活應用</dd>
+                            <dt>適合對象</dt>
+                            <dd>想認識實踐精神的同學</dd>
+                        </dl>
+                        <a class="app-btn" href="https://li.kh.usc.edu.tw/" target="_blank" rel="noopener">了解生活科學概論</a>
+                    </article>
+                    <article class="app-card course">
+                        <h2>國際溝通與外語</h2>
+                        <p>加強外語能力與跨文化溝通，拓展國際視野，為未來的職場做好準備。</p>
+                        <dl>
+                            <dt>學習重點</dt>
+                            <dd>外語能力、跨文化交流</dd>
+                            <dt>適合對象</dt>
+                            <dd>想走向國際的同學</dd>
+                        </dl>
+                        <a class="app-btn" href="https://lc.kh.usc.edu.tw/index.php?Lang=zh-tw" target="_blank" rel="noopener">了解國際溝通與外語</a>
+                    </article>
+                </section>
+
+                <!-- ===================== 畫面 4：搜尋 ===================== -->
+                <section class="view" id="search" data-title="搜尋" data-tab="search" aria-labelledby="search-h">
+                    <h1 id="search-h" class="app-view-title">搜尋</h1>
+                    <!-- role="search" → 告訴螢幕閱讀器這是搜尋區 -->
+                    <form class="app-search" role="search" onsubmit="return false">
+                        <label class="visually-hidden" for="app-q">搜尋關鍵字</label>
+                        <input id="app-q" type="search" placeholder="輸入人名、年份或關鍵字，例如：高雄" autocomplete="off" />
+                    </form>
+                    <!-- aria-live → 結果數量改變時，螢幕閱讀器會念出來 -->
+                    <p class="app-search-hint" id="app-search-hint" aria-live="polite">可以搜尋這個 App 裡的所有內容。</p>
+                    <ul class="app-results" id="app-results"></ul>
+                </section>
+
+                <!-- ===================== 畫面 5：更多 ===================== -->
+                <section class="view" id="more" data-title="更多" data-tab="more" aria-labelledby="more-h">
+                    <h1 id="more-h" class="app-view-title">更多</h1>
+                    <ul class="app-menu">
+                        <li>
+                            <!-- 深色模式開關：aria-pressed 表示現在是開還是關 -->
+                            <button type="button" class="app-theme" aria-pressed="false">深色模式</button>
+                        </li>
+                        <li><a href="home.html">開啟完整網站</a></li>
+                        <li><a href="https://www.openstreetmap.org/?mlat=22.9044&amp;mlon=120.4680#map=16/22.9044/120.4680" target="_blank" rel="noopener">在地圖上看校區位置</a></li>
+                        <li><a href="https://www.kh.usc.edu.tw/index.php" target="_blank" rel="noopener">實踐大學高雄校區官網</a></li>
+                        <li><a href="https://recruit.kh.usc.edu.tw/" target="_blank" rel="noopener">招生訊息</a></li>
+                        <li><a href="https://ap.kh.usc.edu.tw/sso/login.aspx" target="_blank" rel="noopener">實踐高雄校務系統</a></li>
+                    </ul>
+                    <p class="app-note">本 App 版為張栢睿「網頁程式設計」課程作品，內容整理自實踐大學官方網站，非學校官方 App。</p>
+                </section>
+            </main>
+
+            <!-- ===== 底部分頁列 ===== -->
+            <!-- 每個按鈕連到一個畫面；aria-current="page" 標示現在在哪一頁（app.js 會更新） -->
+            <nav class="app-tabs" aria-label="App 分頁">
+                <a href="#home" data-tab="home">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" /></svg>
+                    <span>首頁</span>
+                </a>
+                <a href="#people" data-tab="people">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6" /><circle cx="17" cy="9" r="2.5" /><path d="M16 14.2c3 .1 5.5 2.2 5.5 5.3" /></svg>
+                    <span>師長</span>
+                </a>
+                <a href="#courses" data-tab="courses">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z" /><path d="M12 6v13.5" /></svg>
+                    <span>課程</span>
+                </a>
+                <a href="#search" data-tab="search">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
+                    <span>搜尋</span>
+                </a>
+                <a href="#more" data-tab="more">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6" /><circle cx="12" cy="12" r="1.6" /><circle cx="19" cy="12" r="1.6" /></svg>
+                    <span>更多</span>
+                </a>
+            </nav>
+        </div>
+    </body>
+</html>

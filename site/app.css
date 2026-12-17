@@ -1,0 +1,687 @@
+/* ===================== App 版專屬樣式（app.html）=====================
+   顏色全部用 all.css 的變數 → 深色模式自動換色
+   版面：上方標題列 + 中間內容 + 下方分頁列，最寬 480px（手機寬度） */
+
+:root {
+    --app-w: 480px; /* App 外框最寬多少：電腦上看也維持手機寬度 */
+    --app-top-h: 56px; /* 上方標題列高度 */
+    --app-tab-h: 64px; /* 底部分頁列高度 */
+    /* env(safe-area-inset-bottom) → iPhone 底部橫條的高度，沒有就是 0 */
+    --app-safe-b: env(safe-area-inset-bottom, 0px);
+}
+
+/* ===== 整體外框 ===== */
+body.app {
+    line-height: 1.7;
+}
+.app-shell {
+    max-width: var(--app-w);
+    min-height: 100vh;
+    min-height: 100dvh; /* dvh → 扣掉手機網址列的真實高度 */
+    margin: 0 auto;
+    background-color: var(--bg-page);
+}
+/* 電腦螢幕：外框兩側加陰影，看起來像一支手機放在畫面中間 */
+@media (min-width: 901px) {
+    body.app {
+        background-color: var(--bg-gray);
+    }
+    .app-shell {
+        box-shadow: var(--box-shadow-main);
+    }
+}
+
+/* ===== 上方標題列 =====｜sticky → 捲動時黏在最上面｜毛玻璃跟原網站導覽列一樣 */
+.app-top {
+    position: sticky;
+    top: 0;
+    z-index: 10; /* 蓋掉 all.css header 的 1000，App 內不需要那麼高 */
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: var(--app-top-h);
+    padding: 0 16px;
+    /* 實心底色：毛玻璃（backdrop-filter）在手機上邊緣會有殘影，字也會透過來不好讀 */
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid var(--divider);
+}
+.app-top-logo {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+}
+.app-top-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--heading-color);
+    /* 標題太長就用 … 截斷，不換行 */
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+/* 返回鍵：44px 以上才好用手指點 */
+.app-back {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-left: -12px;
+    border-radius: 50%;
+    color: var(--accent-text);
+}
+.app-back[hidden] {
+    display: none;
+}
+/* 有返回鍵時，校徽小圖就先藏起來，空間給標題 */
+.app-back:not([hidden]) + .app-top-logo {
+    display: none;
+}
+.app-back svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.app-back:hover {
+    background-color: var(--primary-light);
+}
+
+/* ===== 中間內容 =====｜底部留空間給分頁列，最後一段才不會被擋住 */
+.app-main {
+    padding: 20px 16px calc(var(--app-tab-h) + var(--app-safe-b) + 28px);
+}
+.app-main h2 {
+    margin: 32px 0 14px;
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    line-height: 1.35;
+}
+.app-main p {
+    color: var(--text-main);
+}
+.app-main img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ===== 畫面切換 =====｜有 JS 時只顯示 .is-active 的畫面；沒 JS 就全部排下來 */
+.js .view {
+    display: none;
+}
+.js .view.is-active {
+    display: block;
+    animation: app-in 0.28s var(--ease-out, ease-out);
+}
+/* 換畫面時淡入＋往上一點點 → 讓人看出內容換了 */
+@keyframes app-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+}
+/* 沒有 JS 時，各畫面之間加分隔線 */
+html:not(.js) .view + .view {
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--divider);
+}
+
+/* 各畫面的大標題 */
+.app-view-title {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    line-height: 1.25;
+    color: var(--heading-color);
+    margin-bottom: 16px;
+}
+
+/* ===== 共用卡片 =====｜跟原網站一樣的圓角、陰影 */
+.app-card {
+    margin-bottom: 16px;
+    padding: 20px;
+    background-color: var(--bg-surface);
+    border-radius: var(--border-radius-main);
+    box-shadow: var(--box-shadow-main);
+}
+
+/* ===== 共用按鈕 =====｜高度 48px → 手指好點 */
+.app-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 20px;
+    border-radius: var(--border-radius-sub);
+    background-color: var(--primary-color);
+    color: var(--text-on-primary) !important; /* 蓋掉 all.css 的 a:link 綠色字 */
+    font-weight: 600;
+    text-decoration: none !important;
+}
+.app-btn:hover {
+    background-color: var(--primary-hover);
+}
+.app-btn:active {
+    background-color: var(--primary-active);
+    transform: scale(0.98); /* 按下去縮一點 → 有按到的感覺 */
+}
+/* 外框按鈕：次要動作用 */
+.app-btn.is-ghost {
+    background-color: transparent;
+    border: 1.5px solid var(--primary-color);
+    color: var(--accent-text) !important;
+}
+.app-btn.is-ghost:hover {
+    background-color: var(--primary-light);
+}
+
+/* ===================== 首頁 ===================== */
+/* 開場：書法校名是整個 App 最顯眼的地方，其他都保持安靜 */
+.app-hero {
+    padding: 12px 4px 8px;
+    text-align: center;
+}
+.app-hero-brush {
+    display: block;
+    width: 92%;
+    margin: 0 auto 10px;
+    mix-blend-mode: multiply; /* 淺色模式：圖片的白底跟背景融合，只留下黑色毛筆字 */
+}
+.app-hero-sub {
+    font-size: 0.95rem;
+    color: var(--text-soft) !important;
+}
+.app-hero-motto {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 6px 18px;
+    border-radius: 999px;
+    background-color: var(--primary-light);
+    color: var(--accent-text) !important;
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: 0.15em;
+}
+
+/* 簡史時間軸：左邊一條綠線＋圓點 */
+.app-timeline {
+    list-style: none;
+    position: relative;
+    margin-left: 6px;
+    padding-left: 22px;
+    border-left: 2px solid var(--border-color-2);
+}
+.app-timeline li {
+    position: relative;
+    padding-bottom: 18px;
+}
+.app-timeline li:last-child {
+    padding-bottom: 0;
+}
+/* 圓點：::before 畫在線上 */
+.app-timeline li::before {
+    content: "";
+    position: absolute;
+    left: -29px;
+    top: 6px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: var(--bg-page);
+    border: 2.5px solid var(--primary-color);
+}
+.app-timeline time {
+    display: block;
+    font-weight: 700;
+    color: var(--heading-color);
+}
+.app-timeline time small {
+    margin-left: 8px;
+    font-weight: 400;
+    color: var(--text-soft);
+}
+/* 高雄校區的兩個年份：改用金色圓點標出來，一眼看到「我們校區」 */
+.app-timeline .is-kh::before {
+    background-color: var(--gold);
+    border-color: var(--gold-dark);
+}
+.app-timeline .is-kh time {
+    color: var(--gold-dark);
+}
+:root[data-theme="dark"] .app-timeline .is-kh time {
+    color: var(--gold-light);
+}
+
+.app-photo {
+    display: block;
+    width: 100%;
+    margin-bottom: 12px;
+    border-radius: var(--border-radius-main);
+}
+
+/* 收合區塊 <details>：點標題展開／收起 */
+.app-fold {
+    margin-bottom: 12px;
+    background-color: var(--bg-surface);
+    border-radius: var(--border-radius-main);
+    box-shadow: var(--box-shadow-main);
+}
+.app-fold summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 52px;
+    padding: 0 20px;
+    font-weight: 700;
+    color: var(--heading-color);
+    cursor: pointer;
+    list-style: none; /* 拿掉瀏覽器預設的小三角形，改用下面自己畫的箭頭 */
+}
+.app-fold summary::-webkit-details-marker {
+    display: none;
+}
+/* 右邊的箭頭：用邊框畫一個 V，展開時轉 180 度 */
+.app-fold summary::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid var(--text-soft);
+    border-bottom: 2px solid var(--text-soft);
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 0.2s ease;
+}
+.app-fold[open] summary::after {
+    transform: translateY(2px) rotate(225deg);
+}
+.app-fold > p,
+.app-fold > ol {
+    padding: 0 20px;
+    margin-bottom: 14px;
+    text-align: justify;
+}
+.app-fold > :last-child {
+    padding-bottom: 18px;
+}
+/* 「著作」裡的收合：放在卡片內，不再加一層卡片外觀 */
+.app-fold.is-plain {
+    margin: 10px 0 0;
+    box-shadow: none;
+    background-color: var(--bg-subtle);
+}
+.app-fold.is-plain summary {
+    min-height: 44px;
+    font-weight: 600;
+    color: var(--accent-text);
+}
+.app-fold.is-plain ol {
+    margin-left: 0;
+    padding: 0 16px 16px 36px;
+}
+
+/* 四化目標：2×2 小方塊 */
+.app-four {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+.app-four li {
+    padding: 12px;
+    border-radius: var(--border-radius-sub);
+    background-color: var(--primary-light);
+    font-size: 0.9rem;
+    color: var(--text-soft);
+}
+.app-four strong {
+    display: block;
+    color: var(--accent-text);
+    font-size: 1rem;
+}
+
+/* 校歌、校徽 */
+.app-song-credit {
+    margin-bottom: 14px;
+    font-weight: 600;
+}
+.app-lyrics {
+    display: block;
+    margin: 16px auto 0;
+    border-radius: var(--border-radius-sub);
+}
+.app-emblem {
+    display: grid;
+    gap: 16px;
+    justify-items: center;
+}
+.app-emblem img {
+    width: 60%;
+}
+/* 校徽深色模式：跟原網站一樣反轉再轉回綠色 */
+:root[data-theme="dark"] .app-emblem img {
+    filter: invert(1) hue-rotate(180deg);
+    mix-blend-mode: screen;
+}
+.app-emblem .app-btn {
+    width: 100%;
+}
+
+/* ===================== 師長列表 ===================== */
+.app-list {
+    list-style: none;
+    overflow: hidden;
+    background-color: var(--bg-surface);
+    border-radius: var(--border-radius-main);
+    box-shadow: var(--box-shadow-main);
+}
+.app-list li + li {
+    border-top: 1px solid var(--divider);
+}
+.app-list a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 76px;
+    padding: 10px 16px;
+    color: var(--heading-color) !important;
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-decoration: none !important;
+}
+/* 右邊的 › 箭頭：告訴使用者「可以點進去」 */
+.app-list a::after {
+    content: "";
+    margin-left: auto;
+    flex-shrink: 0;
+    width: 8px;
+    height: 8px;
+    border-top: 2px solid var(--text-soft);
+    border-right: 2px solid var(--text-soft);
+    transform: rotate(45deg);
+}
+.app-list a:hover,
+.app-list a:active {
+    background-color: var(--primary-light);
+}
+/* 頭像：統一裁成圓形；object-position top → 保留臉的部分 */
+.app-list img {
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center top;
+}
+.app-list small {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--text-soft);
+}
+
+/* ===================== 人物詳細 ===================== */
+.person-top {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 8px;
+}
+.person-top img {
+    flex-shrink: 0;
+    width: 110px;
+    height: 140px;
+    border-radius: var(--border-radius-main);
+    object-fit: cover;
+    object-position: center top;
+    box-shadow: var(--box-shadow-main);
+}
+.person-role {
+    font-size: 0.85rem;
+    color: var(--text-soft) !important;
+}
+.person-top h1 {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    line-height: 1.25;
+    color: var(--heading-color);
+}
+.person-quote {
+    margin-top: 6px;
+    font-weight: 600;
+    color: var(--accent-text) !important;
+}
+.person > .app-card {
+    margin-top: 16px;
+    text-align: justify;
+}
+/* 履歷卡片沿用 all.css 的 .li-1～.li-5，這裡只縮小手機版的間距 */
+.person .liall > section {
+    margin: 16px 0;
+    padding: 18px;
+}
+.person .liall h2 {
+    margin: 0;
+    font-size: 1.15rem;
+}
+.person .liall ul,
+.person .liall ol {
+    margin-left: 0;
+}
+.person .liall li {
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+    padding: 8px 12px;
+}
+.person .liall time {
+    display: block;
+    font-weight: 700;
+    color: var(--gold-dark);
+}
+:root[data-theme="dark"] .person .liall time {
+    color: var(--gold-light);
+}
+
+/* ===================== 推薦課程 ===================== */
+.app-slogan {
+    margin: -6px 0 20px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--accent-text) !important;
+}
+.course h2 {
+    margin-top: 0;
+    font-size: 1.2rem;
+}
+.course dl {
+    display: grid;
+    grid-template-columns: auto 1fr; /* 左欄標籤、右欄內容 */
+    gap: 4px 14px;
+    margin: 14px 0 18px;
+    padding: 12px 14px;
+    border-radius: var(--border-radius-sub);
+    background-color: var(--bg-subtle);
+    font-size: 0.9rem;
+}
+.course dt {
+    color: var(--text-soft);
+}
+.course dd {
+    color: var(--text-main);
+}
+
+/* ===================== 搜尋 ===================== */
+.app-search input {
+    width: 100%;
+    height: 50px;
+    padding: 0 18px;
+    border: 1.5px solid var(--border-light);
+    border-radius: 999px;
+    background-color: var(--bg-surface);
+    color: var(--text-main);
+    font-size: 16px; /* 16px 以上 → iPhone 點輸入框不會自動放大畫面 */
+}
+.app-search input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px var(--primary-light);
+}
+.app-search-hint {
+    margin: 12px 4px;
+    font-size: 0.9rem;
+    color: var(--text-soft) !important;
+}
+.app-results {
+    list-style: none;
+}
+.app-results a {
+    display: block;
+    margin-bottom: 10px;
+    padding: 14px 16px;
+    border-radius: var(--border-radius-sub);
+    background-color: var(--bg-surface);
+    box-shadow: var(--box-shadow-main);
+    text-decoration: none !important;
+}
+.app-results a:hover {
+    background-color: var(--primary-light);
+}
+.app-results small {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-soft);
+}
+.app-results span {
+    color: var(--text-main);
+}
+/* 符合關鍵字的字用 <mark> 標出來 */
+.app-results mark {
+    padding: 0 2px;
+    border-radius: 3px;
+    background-color: var(--primary-light);
+    color: var(--accent-text);
+    font-weight: 700;
+}
+
+/* ===================== 更多 ===================== */
+.app-menu {
+    list-style: none;
+    overflow: hidden;
+    background-color: var(--bg-surface);
+    border-radius: var(--border-radius-main);
+    box-shadow: var(--box-shadow-main);
+}
+.app-menu li + li {
+    border-top: 1px solid var(--divider);
+}
+.app-menu a,
+.app-theme {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 54px;
+    padding: 0 18px;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--text-main) !important;
+    text-align: left;
+    text-decoration: none !important;
+    cursor: pointer;
+}
+.app-menu a:hover,
+.app-theme:hover {
+    background-color: var(--primary-light);
+}
+/* 深色模式開關：右邊畫一個左右滑動的開關 */
+.app-theme::after {
+    content: "";
+    margin-left: auto;
+    width: 44px;
+    height: 26px;
+    border-radius: 999px;
+    background: var(--border-light) radial-gradient(circle at 13px 50%, var(--bg-surface) 9px, transparent 10px);
+    transition: background 0.2s ease;
+}
+.app-theme[aria-pressed="true"]::after {
+    background: var(--primary-color) radial-gradient(circle at 31px 50%, var(--text-on-primary) 9px, transparent 10px);
+}
+.app-note {
+    margin: 20px 4px 0;
+    font-size: 0.85rem;
+    color: var(--text-soft) !important;
+}
+
+/* ===================== 底部分頁列 ===================== */
+.app-tabs {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    z-index: 10;
+    transform: translateX(-50%); /* 跟 App 外框一樣置中 */
+    display: grid;
+    grid-template-columns: repeat(5, 1fr); /* 5 個按鈕平均分 */
+    width: 100%;
+    max-width: var(--app-w);
+    height: calc(var(--app-tab-h) + var(--app-safe-b));
+    padding-bottom: var(--app-safe-b);
+    /* 實心底色：毛玻璃（backdrop-filter）在手機上邊緣會有殘影，字也會透過來不好讀 */
+    background-color: var(--bg-surface);
+    border-top: 1px solid var(--divider);
+}
+/* 沒有 JS：分頁列只是跳到各段的連結，改成一般排版，不要蓋住內容 */
+html:not(.js) .app-tabs {
+    position: static;
+    transform: none;
+    margin: 0 auto;
+}
+.app-tabs a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    font-size: 0.72rem;
+    color: var(--text-soft) !important;
+    text-decoration: none !important;
+    -webkit-tap-highlight-color: transparent; /* 拿掉手機點擊時的灰色閃框 */
+}
+.app-tabs svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+/* 現在所在的分頁：綠色＋圖示填滿一點 */
+.app-tabs a[aria-current="page"] {
+    color: var(--accent-text) !important;
+    font-weight: 700;
+}
+.app-tabs a[aria-current="page"] svg {
+    stroke-width: 2.3;
+}
+.app-tabs a:active svg {
+    transform: scale(0.9);
+}
+
+/* ===== 鍵盤操作時看得到焦點框 ===== */
+.app :focus-visible {
+    outline: 3px solid var(--primary-color);
+    outline-offset: 2px;
+    border-radius: 6px;
+}
+
+/* ===== 使用者設定「減少動態」→ 關掉動畫 ===== */
+@media (prefers-reduced-motion: reduce) {
+    .js .view.is-active {
+        animation: none;
+    }
+    .app-fold summary::after,
+    .app-theme::after {
+        transition: none;
+    }
+}
